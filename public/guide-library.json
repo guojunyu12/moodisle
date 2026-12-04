@@ -1,0 +1,68 @@
+[
+  {
+    "slug": "find-and-download",
+    "title": ["查找和下载表情包", "Find and download a sticker"],
+    "advice": ["按角色、情绪或图片格式找图，再从详情页下载原文件。", "Find a reaction by character, mood or format and download the original file."],
+    "steps": [
+      ["打开「表情包大全」，可以直接搜「软糖狐生气」，也可以按 GIF 等格式筛选。组合没有命中时，若出现相关词，点词就能看到标注数量的素材，原筛选条件会保留。", "Open the sticker library and search by character and mood, or filter by a format such as GIF. If a combination has no matches, related searches show how many images you can open with the same filters."],
+      ["搜索后想要其他角色或场景，可以展开「我想要这类图」，填写想要的图和用途。同一账号对同一个词计一次。", "After a search, open Request an image to suggest a character or scene. You can describe how you plan to use it. Each account counts once per topic."],
+      ["点开喜欢的图。详情页列出格式、尺寸和许可；要公开使用时，核对这张图的授权及署名要求。", "Open an image to check its format, dimensions and license. Review the attribution requirements before publishing it."],
+      ["点「下载」保存原文件，GIF 会保留动画。要在网页文章里使用，也可以点「复制 Markdown」，把图和需要的署名一起粘贴进草稿。", "Choose Download to save the file, including its animation if it is a GIF. For a web article, Copy Markdown includes the image and any required credit."]
+    ],
+    "action": "/memes",
+    "action_label": ["去图库找图", "Browse stickers"]
+  },
+  {
+    "slug": "article",
+    "title": ["给文章配图并导出", "Illustrate and export an article"],
+    "advice": ["给段落选图，再复制到公众号、导出 Markdown 或下载图文卡。", "Match images to paragraphs, then copy for WeChat, export Markdown or download image cards."],
+    "steps": [
+      ["登录后打开「文章配图」，把正文分行粘贴。每段正文至少 3 个字符，页面会显示可配图的段落数，每段最多放一张图。", "Sign in and open Article illustration. Put each paragraph on its own line with at least 3 characters of body text. The form shows how many paragraphs can take an image, up to one per paragraph."],
+      ["选择配图数量。准备商用时，勾选「只用可商用的图」，再开始配图。免费账号每天可用 3 次 AI 配图，成功配到图片算 1 次，北京时间零点恢复。", "Choose an image count and enable Commercially licensed only if needed. Free accounts get 3 AI matches a day. Each run that places images counts once. Matches reset at midnight Beijing time (UTC+8)."],
+      ["想统一图片风格时，先把收藏的公共图片加入同一个素材夹，再在配图页选择这个夹。换图也只会在夹内挑选。", "To keep a consistent style, file your saved public images together and choose that folder when matching. Replacements also come from that folder."],
+      ["对照原句预览配图。有其他候选时可点「换一张」，也可以移除图片。两种修改都免费，完成后点「复制 Markdown」，导出时保留需要的署名。", "Review each image alongside its paragraph. Use Swap image when an alternative is available, or remove the image. Both edits are free. Copy Markdown to export your article with required attribution."],
+      ["发布到公众号时点「复制到公众号」，核对手机预览，再粘贴到草稿。要发成图片，点「导出图文卡」，可按段调整分页，下载单张 PNG 或整套 ZIP。", "Choose Copy for WeChat to check the mobile preview, then paste into your draft. For image posts, choose Export image cards, set paragraph breaks and download one PNG or the entire set as a ZIP."],
+      ["在「我的图库」的「最近配图」中点击标题，可以重新打开文章、复制成稿或删除记录。", "Open Recent illustrated articles in your private library. Select a title to reopen an article, or use its copy or delete button."]
+    ],
+    "action": "/match",
+    "action_label": ["打开文章配图", "Illustrate an article"]
+  },
+  {
+    "slug": "remix",
+    "title": ["用参考图做同款表情", "Make a sticker from a reference"],
+    "advice": ["选一张参考图，描述希望角色做什么，生成带有自己配文的版本。", "Pick a reference, describe what the character should do and add your own caption."],
+    "steps": [
+      ["登录后在素材详情页点「做同款」，参考图会带入制作器。也可以从制作器上传自己的参考图。", "Sign in and choose Remix on an image detail page to open it in the maker. You can also upload your own reference directly in the maker."],
+      ["给静态图加两行字时，打开「自由加字」，输入上下配文。在预览里拖动文字，调好字号和描边后点「下载 PNG」。", "To caption a still image, open Caption editor, enter the top and bottom lines and drag them into place. Adjust size and outline, then download the PNG."],
+      ["选择「AI 生图」和画面风格。在「画面描述」里写动作和场景，例如「原图里的猫举起一杯咖啡」。需要图中文字时，在「配文」单独填写。", "Choose AI generation and a style. In Scene description, describe what should happen, such as “The cat in the reference raises a coffee cup.” Put any exact wording in Caption."],
+      ["确认参考图和剩余额度后，点「AI 生成」。每次成功生成一张图使用 500 额度。结果可以直接下载，也会保存到「我的图库」。", "Check the reference and your balance, then select Generate. Each successfully generated image uses 500 credits. Download the result or open it later in My library."]
+    ],
+    "action": "/generate",
+    "action_label": ["打开制作器", "Open the maker"]
+  },
+  {
+    "slug": "my-library",
+    "title": ["收藏、上传和找回自己的图片", "Save favorites, upload images and find your work"],
+    "advice": ["在同一个账户里整理常用表情、上传图片和生成作品。", "Keep favorite reactions, uploaded images and generated stickers in your account."],
+    "steps": [
+      ["点图库卡片或详情页的爱心。若提示登录，在当前标签页完成登录，回来就能在「我的收藏」看到这张图。", "Tap the heart on a card or image page. If prompted, finish signing in in the same tab to save the image to My favorites."],
+      ["收藏后，点「加入素材夹」，选一个已有的夹或新建一个。以后可以在「我的素材夹」整理图片，也能用整夹图片给文章配图。", "After saving an image, choose Add to folder to pick an existing folder or create one. Open My folders to organize images or use a folder to illustrate an article."],
+      ["要添加自己的素材，在「我的上传」选择不超过 4 MB 的 PNG、JPEG、GIF 或 WebP，填写标题并确认拥有使用许可，然后上传。", "Under My uploads, choose a PNG, JPEG, GIF or WebP file up to 4 MB. Add a title, confirm your right to use it and upload it."],
+      ["制作器生成的作品也在「我的上传」中。用同一账户打开作品可以重新下载，或点「做同款」继续制作。", "The maker also saves finished stickers under My uploads. Open one in the same account to download it again or choose Remix to make another version."]
+    ],
+    "action": "/library",
+    "action_label": ["打开我的图库", "Open my library"]
+  },
+  {
+    "slug": "email-sign-in",
+    "title": ["用邮箱注册、登录和找回密码", "Register, sign in and recover your account by email"],
+    "advice": ["用一个能收邮件的地址建立账户，以后可以用密码或邮箱验证码登录。", "Register with an address you can access, then sign in with your password or an email code."],
+    "steps": [
+      ["第一次使用时，打开登录页，点「立即注册」。填写邮箱并设置密码，发送验证码后，在页面输入邮件中的六位数字完成注册。", "On the sign-in page, choose Sign up. Enter your email and set a password, request a verification code and enter the six digits from the email to finish registration."],
+      ["已有账户可直接用密码登录，也可以选择邮箱验证码登录。验证码十分钟内有效；暂时没有收到时，可以检查垃圾邮件文件夹。", "For an existing account, enter your password or choose email-code sign-in. Codes expire after ten minutes. Check your spam folder if the message is missing."],
+      ["要设新密码，进入验证码登录页，点「重置密码」。用已验证的邮箱接收重置码，在页面填写验证码和新密码。", "To set a new password, open the email-code sign-in form and choose Reset password. Request a reset code for your verified address, then enter it with your new password."]
+    ],
+    "action": "/login",
+    "action_label": ["打开登录页", "Open sign-in"]
+  }
+]

@@ -1,0 +1,1570 @@
+[
+  {
+    "slug": "group-ack",
+    "group": "scene",
+    "title": [
+      "如何在工作群里回一句「收到」？",
+      "Acknowledge a message at work"
+    ],
+    "terms": [
+      "收到",
+      "敬礼"
+    ],
+    "advice": [
+      "遇到截止时间和交付要求，先用文字确认时间和事项，再选一张敬礼或点头的图。只有一个简单通知时，一张图就够了。",
+      "Confirm the task and deadline in text first. A nod or salute works by itself for a simple notice."
+    ],
+    "caption": [
+      "报价文件已收到，我今天五点前反馈。",
+      "I have the quotation and will send feedback before five today."
+    ],
+    "aliases": [],
+    "featured": "roger-pigeon",
+    "search_en": "roger"
+  },
+  {
+    "slug": "monday",
+    "group": "scene",
+    "title": [
+      "周一上班，怎么表达还没睡醒？",
+      "A reaction for Monday mornings"
+    ],
+    "terms": [
+      "困",
+      "上班",
+      "咖啡"
+    ],
+    "advice": [
+      "困倦、咖啡和闹钟适合表达自己的状态。搜“上班”再筛动图，能找到更夸张的表情。",
+      "Sleepy faces and coffee express your own mood. Search work and filter for GIFs to find a more animated reaction."
+    ],
+    "caption": [
+      "今天的我刚连上电源，先泡杯咖啡再开会。",
+      "I’ve just plugged myself in this morning. Coffee first, meeting second."
+    ],
+    "aliases": [],
+    "featured": "coffee-otter",
+    "search_en": "sleepy"
+  },
+  {
+    "slug": "thanks",
+    "group": "people",
+    "title": [
+      "收到朋友帮忙，用哪种表情道谢？",
+      "Thank a friend for helping"
+    ],
+    "terms": [
+      "谢谢",
+      "感谢",
+      "鼓掌"
+    ],
+    "advice": [
+      "先说明对方帮到了什么，再补一张轻快的表情。爱心适合亲近的人，不熟悉的对象可以用点头、鼓掌或笑脸。",
+      "Name the thing they helped with. A heart works among close friends; a smile or applause is a lighter choice."
+    ],
+    "caption": [
+      "多亏你找到了遗漏的附件，终于能发出去了。",
+      "Thanks for spotting the missing attachment. I can finally send it."
+    ],
+    "aliases": [
+      "谢谢表情包有哪些"
+    ],
+    "featured": "bravo-duck",
+    "search_en": "thanks"
+  },
+  {
+    "slug": "quiet",
+    "group": "scene",
+    "title": [
+      "想表达无语，又不想让对方难堪？",
+      "React to an awkward moment"
+    ],
+    "terms": [
+      "发呆",
+      "沉默",
+      "无语"
+    ],
+    "advice": [
+      "用发呆、沉默或慢慢眨眼的角色表达自己的反应。避免把嘲讽性的字直接放在对方身上。",
+      "A blank stare or a slow blink signals how you feel. Keep the caption about your own reaction."
+    ],
+    "caption": [
+      "给我几秒钟，我还在消化刚才那个反转。",
+      "Give me a few seconds. I’m still processing that twist."
+    ],
+    "aliases": [],
+    "featured": "blank-frog",
+    "search_en": "blank"
+  },
+  {
+    "slug": "goodnight",
+    "group": "people",
+    "title": [
+      "跟朋友道晚安，怎么选图？",
+      "Say goodnight with a sticker"
+    ],
+    "terms": [
+      "晚安",
+      "睡觉",
+      "困"
+    ],
+    "advice": [
+      "在图库找闭眼、打哈欠或休息的角色。睡前聊天适合静态图，减少闪动，也能让配文更容易读。",
+      "Look for a sleeping or yawning character. A still image keeps the caption legible at small sizes."
+    ],
+    "caption": [
+      "先睡啦，剩下的故事我们明天接着讲。",
+      "Calling it a night. Let’s finish the story tomorrow."
+    ],
+    "aliases": [],
+    "featured": "sleepy-panda",
+    "search_en": "sleep"
+  },
+  {
+    "slug": "cheer",
+    "group": "people",
+    "title": [
+      "怎样用表情给人加油？",
+      "Cheer someone on"
+    ],
+    "terms": [
+      "鼓励",
+      "打气",
+      "加油"
+    ],
+    "advice": [
+      "比赛前用举拳、击掌一类动作。对方刚遇到挫折时，先说一句愿意听的话，再发柔和的鼓励图。",
+      "A raised fist or high five suits a match. After a setback, add a personal message before the sticker."
+    ],
+    "caption": [
+      "今天的十分钟练习也算数，我等你回来报喜。",
+      "Today’s ten minutes of practice count. Looking forward to your update."
+    ],
+    "aliases": [],
+    "featured": "blob-cheer",
+    "search_en": "cheer"
+  },
+  {
+    "slug": "group-chat",
+    "group": "platform",
+    "title": [
+      "怎样把表情发到聊天软件？",
+      "Share a reaction in a chat"
+    ],
+    "terms": [
+      "打招呼",
+      "挥手",
+      "回复"
+    ],
+    "advice": [
+      "从图片详情复制图片并粘贴到聊天框。需要保留 GIF 动效时下载原文件，再在聊天软件里选择该文件发送。",
+      "Copy an image from its detail page and paste it into the chat. Download and attach the original GIF to keep the animation."
+    ],
+    "caption": [
+      "我到了，在靠窗的那张桌子。",
+      "I’m here, at the table by the window."
+    ],
+    "aliases": [],
+    "search_en": "hello"
+  },
+  {
+    "slug": "markdown",
+    "group": "platform",
+    "title": [
+      "怎样把表情插进 Markdown？",
+      "Use stickers in Markdown"
+    ],
+    "terms": [
+      "开心",
+      "快乐"
+    ],
+    "advice": [
+      "在详情页选「复制 Markdown」，把片段粘到段落后。开放许可要求署名时保留随附文字。发到外部平台前，在另一个设备验证图片地址可访问。",
+      "Copy the Markdown snippet, paste it after a paragraph and keep the credit line. Check the image URL is reachable before publishing."
+    ],
+    "caption": [
+      "在正文的笑点后插图，把图的情绪写进替代文字。",
+      "Place the image after the punchline and describe the emotion in its alt text."
+    ],
+    "aliases": [],
+    "search_en": "happy"
+  },
+  {
+    "slug": "gif",
+    "group": "howto",
+    "title": [
+      "如何找到真正会动的表情包？",
+      "Find an animated GIF"
+    ],
+    "terms": [
+      "动图",
+      "快乐"
+    ],
+    "advice": [
+      "进搜索结果页切换「动图」后看预览。下载会得到原始 GIF；有些聊天软件把从剪贴板粘贴的图片当作静态图片。",
+      "Use the GIF filter and open the preview. Download the original file when a chat app converts pasted images to stills."
+    ],
+    "caption": [
+      "想找会动的笑脸，先看它从微笑变成大笑的那个循环。",
+      "For an animated laugh, watch the loop from the first smile to the big laugh."
+    ],
+    "aliases": [],
+    "kind": "gif",
+    "browse": "/search?kind=gif",
+    "featured": "laugh-bird",
+    "search_en": "gif"
+  },
+  {
+    "slug": "commercial",
+    "group": "howto",
+    "title": [
+      "文章配图时如何保留素材署名？",
+      "Keep attribution with an image"
+    ],
+    "terms": [
+      "照片",
+      "名画",
+      "动物摄影"
+    ],
+    "advice": [
+      "在文章配图里勾选商用筛选，再检查每张入选图的协议。允许商用的图片仍可能要求署名。复制 Markdown 时保留作者、原始来源及许可证链接。",
+      "Choose the commercial-use filter and check the license for each result. Retain the artist, original source and license links."
+    ],
+    "caption": [
+      "图注里并列写作品名、作者、来源与许可。",
+      "Keep the work’s title, creator, source and license together in the caption."
+    ],
+    "aliases": [],
+    "commercial": true,
+    "browse": "/match",
+    "featured": "artic-77333",
+    "search_en": "photo"
+  },
+  {
+    "slug": "dinner-invite",
+    "group": "people",
+    "title": [
+      "朋友约饭，怎样把邀请说具体？",
+      "Invite a friend to dinner"
+    ],
+    "terms": [
+      "干饭",
+      "吃饭",
+      "美食"
+    ],
+    "advice": [
+      "发一张开饭的图，再给对方两个可以赴约的时间。对方要是忙，给一个可以改天的余地。",
+      "Send a food reaction with two times you could meet. Leave room to reschedule if your friend is busy."
+    ],
+    "caption": [
+      "周五七点那家面馆？周六中午我也行。",
+      "Noodles at seven on Friday? Saturday lunch works too."
+    ],
+    "aliases": [
+      "兄弟约饭表情包"
+    ],
+    "featured": "dinner-panda",
+    "search_en": "food"
+  },
+  {
+    "slug": "miss-a-friend",
+    "group": "people",
+    "title": [
+      "想念很久没见的朋友，怎么开口？",
+      "Reconnect with an old friend"
+    ],
+    "terms": [
+      "思念",
+      "抱抱",
+      "好朋友"
+    ],
+    "advice": [
+      "从你们都记得的小事说起，再挑一张拥抱或挥手的图。开放式邀请比连续追问更容易接。",
+      "Start with a detail you both remember, then add a hug or wave. Give them an easy invitation to respond to."
+    ],
+    "caption": [
+      "路过以前吃面的地方，突然很想你。最近怎么样？",
+      "I walked past our old noodle spot and thought of you. How have you been?"
+    ],
+    "aliases": [
+      "兄弟想念表情包"
+    ],
+    "featured": "miss-otter",
+    "search_en": "miss"
+  },
+  {
+    "slug": "friendly-banter",
+    "group": "people",
+    "title": [
+      "熟人互相打趣，如何把握语气？",
+      "Trade a joke with a close friend"
+    ],
+    "terms": [
+      "调皮",
+      "吐舌",
+      "眨眼"
+    ],
+    "advice": [
+      "接对方已经在笑的那件小事，把笑点指向自己的反应。玩笑只由一方在接时就收住。",
+      "Build on a joke they already find funny. Make your own reaction the punchline and give the joke room to end."
+    ],
+    "caption": [
+      "你这招我学会了，下次轮到我迟到两分钟。",
+      "I see your strategy. Next time I’ll be the one two minutes late."
+    ],
+    "aliases": [
+      "兄弟互怼表情包",
+      "兄弟聊天表情包"
+    ],
+    "search_en": "wink"
+  },
+  {
+    "slug": "first-day",
+    "group": "people",
+    "title": [
+      "刚进项目群，第一条回复怎么发？",
+      "Reply in a new project group"
+    ],
+    "terms": [
+      "收到",
+      "敬礼",
+      "微笑"
+    ],
+    "advice": [
+      "先说明自己的分工，用文字确认下一步。初次见面，选择动作清楚、表情平和的图片。",
+      "Introduce your role and confirm your next action in text. A clear, understated gesture works well for a first introduction."
+    ],
+    "caption": [
+      "大家好，我负责插画。周三会把第一版发到这里。",
+      "Hi everyone, I’m on illustration. I’ll post the first draft here on Wednesday."
+    ],
+    "aliases": [
+      "职场新人表情包"
+    ],
+    "featured": "roger-pigeon",
+    "search_en": "roger"
+  },
+  {
+    "slug": "work-apology",
+    "group": "people",
+    "title": [
+      "工作中道歉，什么时候可以配图？",
+      "Follow up on a mistake at work"
+    ],
+    "terms": [
+      "抱歉",
+      "尴尬",
+      "苦笑"
+    ],
+    "advice": [
+      "先写明自己误了哪件事、已经做了什么补救。事情解决后，如果团队习惯用表情，再加一张收敛的图。",
+      "Name the mistake and the repair you have made. Once the issue is settled, an understated reaction can suit a team that uses stickers."
+    ],
+    "caption": [
+      "漏了周二的数据，我已经补进第二版。谢谢你提醒。",
+      "I missed Tuesday’s figures. They’re in version two now. Thanks for catching that."
+    ],
+    "aliases": [
+      "打工人道歉表情包",
+      "乙方表情包"
+    ],
+    "search_en": "sorry"
+  },
+  {
+    "slug": "reader-followup",
+    "group": "people",
+    "title": [
+      "读者想催更，怎样给作者留出空间？",
+      "Ask a creator about the next chapter"
+    ],
+    "terms": [
+      "期待",
+      "好奇",
+      "偷偷看"
+    ],
+    "advice": [
+      "说出具体喜欢的片段，让作者知道你在认真看。用探头或期待的图收尾，把更新时间交给对方。",
+      "Mention a moment you enjoyed so the author knows what landed. A curious peek at the end leaves the schedule in their hands."
+    ],
+    "caption": [
+      "看到门口那封信好好奇！慢慢写，我蹲下一章。",
+      "I’m still thinking about the letter by the door. Looking forward to the next chapter whenever it’s ready."
+    ],
+    "aliases": [
+      "读者催更表情包",
+      "怎么用表情包催更作者"
+    ],
+    "featured": "peek-cat",
+    "search_en": "curious"
+  },
+  {
+    "slug": "group-host",
+    "group": "people",
+    "title": [
+      "第一次在群里带活动，怎么暖场？",
+      "Start a group activity"
+    ],
+    "terms": [
+      "打招呼",
+      "挥手",
+      "欢迎"
+    ],
+    "advice": [
+      "先给大家一个十秒能答的问题，再发欢迎图。有人回复后点名接话，让下一位知道怎么参与。",
+      "Ask a question that takes ten seconds to answer, then add a wave. Respond to the first answer to show others how to join."
+    ],
+    "caption": [
+      "周末想看喜剧还是悬疑？发一个表情投票也行。",
+      "Comedy or mystery this weekend? Vote with a reaction if you like."
+    ],
+    "aliases": [
+      "群聊气氛组表情包"
+    ],
+    "featured": "blob-hype",
+    "search_en": "hello"
+  },
+  {
+    "slug": "teacher-ack",
+    "group": "people",
+    "title": [
+      "回复老师的通知，如何确认清楚？",
+      "Acknowledge an assignment from a teacher"
+    ],
+    "terms": [
+      "收到",
+      "好的",
+      "敬礼"
+    ],
+    "advice": [
+      "先复述交付内容和时间。若老师要求逐项确认，图片只作为文字之后的回应。",
+      "Repeat what you will hand in and when. If individual confirmation is required, place the reaction after your written reply."
+    ],
+    "caption": [
+      "收到，我会在周五前把实验记录交到共享文件夹。",
+      "Understood. I’ll put the lab notes in the shared folder by Friday."
+    ],
+    "aliases": [
+      "用表情包对老师说收到礼貌",
+      "怎么用表情包回复老师收到"
+    ],
+    "featured": "roger-pigeon",
+    "search_en": "roger"
+  },
+  {
+    "slug": "study-friend",
+    "group": "people",
+    "title": [
+      "给备考的朋友打气，怎样少一点压力？",
+      "Encourage a friend before an exam"
+    ],
+    "terms": [
+      "打气",
+      "鼓励",
+      "祝福"
+    ],
+    "advice": [
+      "把重点放在对方已经完成的准备，避免替对方许诺成绩。考试前夜适合一条能读完就休息的短消息。",
+      "Mention the preparation you have seen. A short note the night before an exam lets your friend read it and get back to resting."
+    ],
+    "caption": [
+      "你这几周的准备我都看到了，今晚早点休息。",
+      "I’ve seen how much you’ve prepared these past weeks. Get some rest tonight."
+    ],
+    "aliases": [
+      "学霸专用表情包",
+      "会计考试表情包"
+    ],
+    "search_en": "cheer"
+  },
+  {
+    "slug": "quiet-intro",
+    "group": "people",
+    "title": [
+      "不擅长群聊，怎样自然加入对话？",
+      "Join a busy chat when you feel shy"
+    ],
+    "terms": [
+      "探头",
+      "挥手",
+      "害羞"
+    ],
+    "advice": [
+      "引用一条你确实有话说的消息，加一句自己的观察。探头或挥手适合放在第一次出现的位置。",
+      "Reply to one message you can contribute to and add a specific observation. A peek or wave works as a gentle first appearance."
+    ],
+    "caption": [
+      "我也去过那家店，窗边下午有阳光！",
+      "I’ve been there too. The seats by the window get afternoon sun!"
+    ],
+    "aliases": [
+      "社恐聊天表情包",
+      "社恐自嘲表情包"
+    ],
+    "search_en": "peek"
+  },
+  {
+    "slug": "deadline-update",
+    "group": "scene",
+    "title": [
+      "临近截止时间，怎么同步进度？",
+      "Give a useful deadline update"
+    ],
+    "terms": [
+      "交付",
+      "加班",
+      "上班"
+    ],
+    "advice": [
+      "先交代完成度、还缺哪一步以及下次更新时间，再决定是否需要一张忙碌的图。",
+      "State what is done, what remains and when you will update the group. A busy reaction can follow those details."
+    ],
+    "caption": [
+      "图已经排好，剩最后两条校对。我四点前发预览。",
+      "The layout is done. Two captions need checking. I’ll send a preview by four."
+    ],
+    "aliases": [
+      "会计汇报表情包",
+      "程序员电脑表情包"
+    ],
+    "featured": "deadline-bird",
+    "search_en": "deadline"
+  },
+  {
+    "slug": "turn-down",
+    "group": "scene",
+    "title": [
+      "婉拒邀请，怎样保留下一次的机会？",
+      "Turn down an invitation kindly"
+    ],
+    "terms": [
+      "拒绝",
+      "不要",
+      "抱歉"
+    ],
+    "advice": [
+      "说清这一次不能参加，再给出自己真的能做到的替代时间。拒绝动作留在句尾，语气更好判断。",
+      "Say which invitation you have to decline and suggest another time only if you can make it. Put the reaction after your message."
+    ],
+    "caption": [
+      "今晚得陪家人，这周六下午喝杯咖啡怎么样？",
+      "I’m with family tonight. How about coffee on Saturday afternoon?"
+    ],
+    "aliases": [
+      "高清无水印不要表情包"
+    ],
+    "featured": "nope-panda",
+    "search_en": "no"
+  },
+  {
+    "slug": "new-year",
+    "group": "scene",
+    "title": [
+      "新年群聊怎样发第一张祝福图？",
+      "Send a New Year greeting to a group"
+    ],
+    "terms": [
+      "祝福",
+      "庆祝",
+      "好运"
+    ],
+    "advice": [
+      "把祝福落在这个群共同经历过的事情上。给多人群发时选一眼能读懂的庆祝动作，再在文字里点题。",
+      "Tie the greeting to something the group experienced together. Choose a celebration your recipients can read at a glance."
+    ],
+    "caption": [
+      "新年快乐！谢谢大家一起搬完工作室，今年也一起吃好喝好。",
+      "Happy New Year! Thanks for helping move the studio. Here’s to more shared meals this year."
+    ],
+    "aliases": [
+      "新年表情包怎么用在微信聊天",
+      "哪里可以找到高清无水印新年表情包"
+    ],
+    "search_en": "cheer"
+  },
+  {
+    "slug": "after-work",
+    "group": "scene",
+    "title": [
+      "下班发朋友圈，怎样写得像自己的日记？",
+      "Share an end-of-day post"
+    ],
+    "terms": [
+      "下班",
+      "周五",
+      "走人"
+    ],
+    "advice": [
+      "选一个具体的下班瞬间。配图表达松一口气，文字记录今晚要去做的那件小事。",
+      "Pick one moment when work ended. Let the image convey relief and use the caption for the small thing you are about to do."
+    ],
+    "caption": [
+      "关掉最后一个表格，去买那家只开到七点的面包。",
+      "Closed my last spreadsheet. Time to catch the bakery before seven."
+    ],
+    "aliases": [
+      "朋友圈下班表情包",
+      "打工人表情包"
+    ],
+    "featured": "clockout-cat",
+    "search_en": "Friday"
+  },
+  {
+    "slug": "rain-check",
+    "group": "scene",
+    "title": [
+      "雨天要改约，怎样让大家一眼看到新安排？",
+      "Change plans on a rainy day"
+    ],
+    "terms": [
+      "雨天",
+      "下雨",
+      "雨"
+    ],
+    "advice": [
+      "把新的时间或地点放在第一句，天气图放在第二句之后。有人已经出门时，另发一条直接提醒。",
+      "Put the new time or place in the first sentence. Add the weather reaction afterward, and contact anyone already on their way directly."
+    ],
+    "caption": [
+      "改到地铁口见，时间还是六点。下雨不用再绕公园了。",
+      "Meet at the subway entrance at six. No need to walk around the park in the rain."
+    ],
+    "aliases": [],
+    "featured": "rainy-rabbit",
+    "search_en": "rain"
+  },
+  {
+    "slug": "pet-pictures",
+    "group": "people",
+    "title": [
+      "给爱猫的朋友发图，怎样选到合适的神情？",
+      "Choose a cat reaction for a cat lover"
+    ],
+    "terms": [
+      "小猫",
+      "猫咪",
+      "狸花猫"
+    ],
+    "advice": [
+      "想问近况可以找探头的小猫，陪人休息则选蜷着的猫。照片缩到聊天框后，也应看得清眼睛和姿势。",
+      "A curious face suits a check-in, while a curled-up cat suits a quiet evening. Check that the eyes and pose are legible at chat size."
+    ],
+    "caption": [
+      "今天状态和这只猫一样，在窗边观察世界。",
+      "Today I’m this cat, watching the world from the window."
+    ],
+    "aliases": [
+      "猫奴必备表情包",
+      "治愈系猫咪表情包",
+      "小猫表情包有哪些"
+    ],
+    "featured": "commons-55147926",
+    "search_en": "kitten"
+  },
+  {
+    "slug": "wechat-morning",
+    "group": "platform",
+    "title": [
+      "微信晨间问候配什么图？",
+      "Send a morning greeting on WeChat"
+    ],
+    "terms": [
+      "早安",
+      "打招呼",
+      "咖啡"
+    ],
+    "advice": [
+      "选明亮、动作简单的静态图，在图片外用文字说早。工作群里，把当天需要大家确认的事另起一行。",
+      "Pick a bright still with one clear gesture. Write the greeting as text, followed by a separate line for anything the group needs to confirm."
+    ],
+    "caption": [
+      "早呀，今天阳光不错。十点的碰头会我会提前开好链接。",
+      "Morning! It’s sunny here. I’ll open the link a little before our ten o’clock meeting."
+    ],
+    "aliases": [
+      "微信发早安表情包"
+    ],
+    "featured": "sunny-bird",
+    "search_en": "morning"
+  },
+  {
+    "slug": "wechat-gif",
+    "group": "platform",
+    "title": [
+      "微信发 GIF，怎么保留动画？",
+      "Send a GIF on WeChat with its animation intact"
+    ],
+    "terms": [
+      "动图",
+      "大笑"
+    ],
+    "advice": [
+      "先在素材页预览完整循环，再下载原始 GIF。在聊天窗口选择下载的文件或已保存的表情，发送前看一遍动画。",
+      "Preview a full loop on the detail page, then download the GIF. Choose the downloaded file or a saved sticker in your chat and preview it before sending."
+    ],
+    "caption": [
+      "对方说票抢到了，先回「太好了」，再发一个蹦起来的动图。",
+      "When a friend gets the tickets, write “You got them!” and send a bouncing GIF."
+    ],
+    "aliases": [
+      "微信怎么直接发GIF动图",
+      "微信表情包GIF保存到手机相册",
+      "QQ表情包GIF导入微信",
+      "QQ表情包GIF保存到手机相册"
+    ],
+    "kind": "gif",
+    "browse": "/search?kind=gif",
+    "featured": "dance-frog",
+    "search_en": "gif"
+  },
+  {
+    "slug": "work-chat",
+    "group": "platform",
+    "title": [
+      "企业微信里怎么复用常用工作表情？",
+      "Keep recurring replies handy in WeCom"
+    ],
+    "terms": [
+      "收到",
+      "上班",
+      "好的"
+    ],
+    "advice": [
+      "把确认、感谢、完成分别收藏为容易区分的图。切换到外部客户群时，先用文字点名具体事项。",
+      "Save distinct reactions for receipt, thanks and completion. When moving to a client chat, name the actual item in your message first."
+    ],
+    "caption": [
+      "报价表已收到，我会在明天午饭前回复两处备注。",
+      "I’ve received the quotation and will reply to both notes before lunch tomorrow."
+    ],
+    "aliases": [
+      "企业微信怎么添加表情包",
+      "微信快速发收到表情包"
+    ],
+    "featured": "ready-otter",
+    "search_en": "roger"
+  },
+  {
+    "slug": "vertical-story",
+    "group": "platform",
+    "title": [
+      "在竖屏动态里，图片和文字放在哪里？",
+      "Lay out a sticker for a vertical Story"
+    ],
+    "terms": [
+      "庆祝",
+      "祝福",
+      "快乐"
+    ],
+    "advice": [
+      "在编辑器里先选背景，再把表情和一句话放到中央可见位置。用预览检查头像栏和底部输入区有没有遮住字。",
+      "Set the background first, then place the reaction and one short line near the middle. Preview the Story to check that interface controls do not cover the text."
+    ],
+    "caption": [
+      "把今年的第一张合照放在中央，旁边写「又一起跨年了」。",
+      "Center the first group photo of the year and add “Another New Year together.”"
+    ],
+    "aliases": [
+      "新年表情包怎么用在ig-stories"
+    ],
+    "search_en": "celebration"
+  },
+  {
+    "slug": "social-roundup",
+    "group": "platform",
+    "title": [
+      "年终总结配图怎样形成前后呼应？",
+      "Select images for a year-in-review post"
+    ],
+    "terms": [
+      "回忆",
+      "庆祝",
+      "累"
+    ],
+    "advice": [
+      "先各选一张代表年初和年末的图，再用一句话说明发生了什么变化。裁切比例一致，读者更容易看出对比。",
+      "Pick one reaction for the start of the year and one for the end. Explain what changed in a sentence, and crop both to a similar shape."
+    ],
+    "caption": [
+      "一月还在找门牌，十二月已经能带新人参观了。",
+      "In January I was looking for the entrance. By December I was showing new colleagues around."
+    ],
+    "aliases": [
+      "朋友圈年终总结发什么表情包"
+    ],
+    "search_en": "celebration"
+  },
+  {
+    "slug": "reply-with-laughter",
+    "group": "scene",
+    "title": [
+      "听到好笑的事，怎样让对方知道你笑在哪里？",
+      "Respond to the funny part of a story"
+    ],
+    "terms": [
+      "大笑",
+      "哈哈",
+      "笑哭"
+    ],
+    "advice": [
+      "先点出让你笑出声的那一幕，再配夸张笑脸。对方说的是自己的糗事时，跟着对方已经接受的笑点。",
+      "Name the detail that made you laugh, then add a larger-than-life reaction. If they tell an embarrassing story, follow their own cue about the joke."
+    ],
+    "caption": [
+      "你说电梯门一开居然还是你老板，那一下我真的笑了。",
+      "The part where the lift opened and it was your boss again got me."
+    ],
+    "aliases": [
+      "怎么用大笑表情包斗图",
+      "怎么用表情包表达哈哈大笑",
+      "微信哈哈哈表情包",
+      "大笑表情包有哪些"
+    ],
+    "featured": "laugh-bird",
+    "search_en": "laugh"
+  },
+  {
+    "slug": "explain-ack",
+    "group": "howto",
+    "title": [
+      "别人只发「收到」，要不要继续回复？",
+      "Decide when an acknowledgment needs a reply"
+    ],
+    "terms": [
+      "收到",
+      "敬礼",
+      "好的"
+    ],
+    "advice": [
+      "看看上一条是不是有待确认的行动或时间。普通通知到「收到」即可结束，有行动缺口再问一个明确的问题。",
+      "Check whether an action or time still needs confirming. A plain notice can end with an acknowledgment. Ask one specific question if something is missing."
+    ],
+    "caption": [
+      "如果我说的是「周五交」，对方只回了收到，就无需再补一张图。",
+      "If I asked for delivery on Friday and they already acknowledged it, the thread can end there."
+    ],
+    "aliases": [
+      "收到表情包什么意思怎么回复",
+      "怎么用收到表情包斗图"
+    ],
+    "featured": "fluent-1fae1",
+    "search_en": "roger"
+  },
+  {
+    "slug": "thinking-aloud",
+    "group": "howto",
+    "title": [
+      "还在思考时，怎样让对方知道要等多久？",
+      "Ask for time to think"
+    ],
+    "terms": [
+      "思考",
+      "疑惑",
+      "发呆"
+    ],
+    "advice": [
+      "发思考图后告诉对方你在核对哪个点，以及什么时候给结论。遇到紧急事项直接把时间放在第一句。",
+      "With your thinking reaction, say what you are checking and when you will answer. For time-sensitive questions, lead with the time."
+    ],
+    "caption": [
+      "我需要十分钟比一下这两个数字，三点前给你确认。",
+      "I need ten minutes to compare the figures. I’ll confirm by three."
+    ],
+    "aliases": [
+      "怎么用表情包表达正在思考"
+    ],
+    "featured": "idea-duck",
+    "search_en": "think"
+  },
+  {
+    "slug": "comfort-in-chat",
+    "group": "howto",
+    "title": [
+      "安慰一个难过的人，第一句怎么说？",
+      "Send comfort after bad news"
+    ],
+    "terms": [
+      "安慰",
+      "抱抱",
+      "委屈"
+    ],
+    "advice": [
+      "先承认事情确实令人难受，留时间听对方说。等对方愿意接表情时，再发一个能看出照顾意味的拥抱动作。",
+      "Acknowledge how hard the news is and leave time for them to talk. A hug reaction can follow when they are ready for it."
+    ],
+    "caption": [
+      "这真的很难受。你想说的时候我在，晚点也可以。",
+      "That sounds really hard. I’m here whenever you feel like talking, including later."
+    ],
+    "aliases": [
+      "适合安慰人的表情包模板"
+    ],
+    "featured": "blob-comfort",
+    "search_en": "comfort"
+  },
+  {
+    "slug": "sticker-caption",
+    "group": "howto",
+    "title": [
+      "给表情加字，怎样让小屏也看得清？",
+      "Caption a reaction so it reads on a phone"
+    ],
+    "terms": [
+      "开心",
+      "回复",
+      "自信"
+    ],
+    "advice": [
+      "在详情页选做同款，把配文减到一句。把手机拿到日常距离，缩小预览检查文字和角色的眼睛是否挤在一起。",
+      "Open Remix from the detail page and keep the caption to one line. Hold your phone at a normal distance and check the text and character’s eyes at thumbnail size."
+    ],
+    "caption": [
+      "把「这件事情我已经全部处理完毕」缩成「已经搞定」。",
+      "Shorten “I have completely finished dealing with this” to “All done.”"
+    ],
+    "aliases": [
+      "微信表情包加文字"
+    ],
+    "browse": "/generate",
+    "search_en": "happy"
+  },
+  {
+    "slug": "credit-photo",
+    "group": "howto",
+    "title": [
+      "分享动物照片，怎样保留原作者信息？",
+      "Credit a wildlife photo when sharing it"
+    ],
+    "terms": [
+      "照片",
+      "动物摄影"
+    ],
+    "advice": [
+      "打开照片详情分别核对作者、来源页与协议。需要署名的照片在文章图注保留这些信息，裁切或改色时一并说明。",
+      "Open the photo details to check the creator, original page and license. Keep the required credit in the caption and note any crop or color change."
+    ],
+    "caption": [
+      "可以把物种名称放在第一行，摄影者和来源放在下一行。",
+      "Put the animal’s name on the first line and the photographer and source on the next."
+    ],
+    "aliases": [],
+    "kind": "photo",
+    "search_en": "photo"
+  },
+  {
+    "slug": "art-opening",
+    "group": "howto",
+    "title": [
+      "用一张名画给文章开场，怎样选细节？",
+      "Open an article with a work of art"
+    ],
+    "terms": [
+      "名画",
+      "版画",
+      "绘画"
+    ],
+    "advice": [
+      "让文章第一段提到画面中确实看得见的细节。到作品详情核对题名和作者，把图注与自己的解读分开写。",
+      "Mention a visible detail in the opening paragraph. Verify the title and artist on the source page and separate the factual credit from your own interpretation."
+    ],
+    "caption": [
+      "写天气骤变的一段，可以先请读者找画里最暗的那片云。",
+      "For a sudden turn in the weather, start by asking the reader to find the darkest cloud."
+    ],
+    "aliases": [],
+    "kind": "artwork",
+    "search_en": "art"
+  },
+  {
+    "slug": "laughing-gifs",
+    "group": "selection",
+    "title": [
+      "大笑动图怎么挑才有节奏？",
+      "Choose a GIF for a big laugh"
+    ],
+    "terms": [
+      "大笑",
+      "哈哈",
+      "笑死"
+    ],
+    "kind": "gif",
+    "advice": [
+      "看完整循环，有停顿的动作适合接包袱；一直弹跳的动作更像庆祝。",
+      "Watch a full loop. A pause lets a punchline land, while continuous bouncing reads as celebration."
+    ],
+    "caption": [
+      "你说它又把门推开了？这一段我笑了三遍。",
+      "It pushed the door open again? I’ve laughed at that part three times."
+    ],
+    "aliases": [
+      "有没有大笑的动图表情包",
+      "开心表情包gif动态图哪里找"
+    ],
+    "search_en": "laugh"
+  },
+  {
+    "slug": "cheering-gifs",
+    "group": "selection",
+    "title": [
+      "加油和庆功，怎样选不同的动图？",
+      "Choose between encouragement and celebration GIFs"
+    ],
+    "terms": [
+      "打气",
+      "鼓励",
+      "欢呼"
+    ],
+    "kind": "gif",
+    "advice": [
+      "事情开始前用举拳、点头等支持动作，结束后再用跳跃和欢呼。看一整轮，判断动作是什么时候达到顶点。",
+      "Before the event, use a fist or nod of support. Afterward, try a jump or cheer. Watch for the peak of the loop."
+    ],
+    "caption": [
+      "开场前我在台下给你打气，结束后我们一起去庆祝。",
+      "I’ll be cheering from the audience. We can celebrate after the show."
+    ],
+    "aliases": [
+      "加油表情包gif动图哪里找"
+    ],
+    "search_en": "cheer"
+  },
+  {
+    "slug": "surprised-gifs",
+    "group": "selection",
+    "title": [
+      "惊喜和惊吓怎样用动图区分？",
+      "Distinguish surprise from alarm in a GIF"
+    ],
+    "terms": [
+      "震惊",
+      "惊讶",
+      "害怕"
+    ],
+    "kind": "gif",
+    "advice": [
+      "睁眼后微笑更像好消息，后退或捂脸可能像害怕。消息还没说完时，先留个提问。",
+      "A smile after wide eyes suggests happy surprise. A recoil can read as alarm. If the news is incomplete, ask first."
+    ],
+    "caption": [
+      "你真的抢到最后两张票了？太惊喜了！",
+      "You got the very last two tickets? What a surprise!"
+    ],
+    "aliases": [
+      "震惊表情包gif动态图"
+    ],
+    "search_en": "shock"
+  },
+  {
+    "slug": "puzzled-gifs",
+    "group": "selection",
+    "title": [
+      "用疑惑动图请人解释，怎样问得具体？",
+      "Pair a puzzled GIF with a precise question"
+    ],
+    "terms": [
+      "疑惑",
+      "思考",
+      "困惑"
+    ],
+    "kind": "gif",
+    "advice": [
+      "歪头比瞪眼更像邀请解释。把具体没听懂的词摘出来，对方能直接接上话。",
+      "A head tilt invites explanation. Quote the word or step you missed so the other person can answer directly."
+    ],
+    "caption": [
+      "我懂前两步了，最后这个「归档」是移到哪个文件夹？",
+      "I follow the first two steps. Which folder do you mean by “archive”?"
+    ],
+    "aliases": [
+      "疑惑表情包gif动态图"
+    ],
+    "search_en": "confused"
+  },
+  {
+    "slug": "cat-portraits",
+    "group": "selection",
+    "title": [
+      "用猫咪照片发一个安静的近况",
+      "Use a cat portrait for a quiet check-in"
+    ],
+    "terms": [
+      "猫",
+      "小猫",
+      "猫咪"
+    ],
+    "kind": "photo",
+    "advice": [
+      "选能看清视线方向的近景。正看镜头像主动问候，望向窗外的姿势适合写自己的近况。",
+      "Pick a close-up with a readable gaze. Facing the camera feels like a hello. Looking away gives your caption a quieter tone."
+    ],
+    "caption": [
+      "今天就在这里晒太阳，顺便问问你最近好不好。",
+      "Sitting in the sun today and wondering how you’ve been."
+    ],
+    "aliases": [
+      "猫奴自嘲表情包",
+      "搞笑猫咪表情包"
+    ],
+    "featured": "commons-55147926",
+    "search_en": "cat"
+  },
+  {
+    "slug": "dog-portraits",
+    "group": "selection",
+    "title": [
+      "狗狗照片如何表达期待或陪伴？",
+      "Show anticipation or companionship with a dog photo"
+    ],
+    "terms": [
+      "狗",
+      "狗狗",
+      "金毛"
+    ],
+    "kind": "photo",
+    "advice": [
+      "期待可以选抬头或注视的姿势；表达陪伴则选安静坐着的画面。缩略图要能看清脸的方向。",
+      "Pick a raised head or steady gaze for anticipation. A seated pose reads as companionship. Check that the face direction survives the small preview."
+    ],
+    "caption": [
+      "我也在等你下班，今天一起散步吗？",
+      "I’m waiting for you to finish work too. Walk together today?"
+    ],
+    "aliases": [],
+    "search_en": "dog"
+  },
+  {
+    "slug": "bird-photos",
+    "group": "selection",
+    "title": [
+      "文章过渡段如何挑一张鸟类照片？",
+      "Place a bird photo between sections"
+    ],
+    "terms": [
+      "猫头鹰",
+      "孔雀",
+      "鸟"
+    ],
+    "kind": "photo",
+    "advice": [
+      "眼睛或羽毛细节明显的图适合写观察，伸展的姿势更适合转向下一个话题。让配图紧接相关句子。",
+      "Eyes or feather details suit an observation. An open pose can mark a transition. Place the photo after the sentence it illustrates."
+    ],
+    "caption": [
+      "说到观察力，先看看这双眼睛。",
+      "Speaking of observation, start with these eyes."
+    ],
+    "aliases": [],
+    "search_en": "owl"
+  },
+  {
+    "slug": "art-winter",
+    "group": "selection",
+    "title": [
+      "写冬日散步，怎样从雪景画里挑图？",
+      "Choose a snow scene for a winter walk"
+    ],
+    "terms": [
+      "雪景",
+      "冬天",
+      "雪"
+    ],
+    "kind": "artwork",
+    "advice": [
+      "看画里留白、行人和道路的比例。写冷清街道可选大面积雪面；写日常活动就找能看见人的画。",
+      "Compare the space given to snow, people and roads. A wide snowfield suits a quiet street, while figures in the scene suggest daily life."
+    ],
+    "caption": [
+      "拐进那条街，脚步声忽然变得很轻。",
+      "When we turned onto that street, our footsteps suddenly sounded softer."
+    ],
+    "aliases": [],
+    "search_en": "snow"
+  },
+  {
+    "slug": "art-cats",
+    "group": "selection",
+    "title": [
+      "怎么在猫题材的版画和插画之间选？",
+      "Pick a cat artwork by pose and framing"
+    ],
+    "terms": [
+      "猫",
+      "猫咪"
+    ],
+    "kind": "artwork",
+    "advice": [
+      "先看猫是独处还是和人同处，再决定文章要讲陪伴还是自在。作品名称和出处放在图注。",
+      "Look first at whether the cat is alone or beside a person. Match that to a passage about solitude or companionship and add the work’s title and source below."
+    ],
+    "caption": [
+      "午后没有约，窗边的位置已经被猫占了。",
+      "Nothing scheduled this afternoon. The cat already has the window seat."
+    ],
+    "aliases": [],
+    "featured": "artic-51719",
+    "search_en": "cat"
+  },
+  {
+    "slug": "food-reactions",
+    "group": "selection",
+    "title": [
+      "从开饭到甜点，一顿饭怎样只选一张图？",
+      "Pick one food reaction for the right moment"
+    ],
+    "terms": [
+      "吃饭",
+      "甜点",
+      "干饭"
+    ],
+    "kind": "",
+    "advice": [
+      "邀约时选能认出食物的图，等菜时用期待的神情，饭后再用满足的表情。先判断聊天说到哪一步。",
+      "For an invitation, use a recognizable dish. While waiting, try anticipation. After the meal, use satisfaction. Match the current moment in the conversation."
+    ],
+    "caption": [
+      "菜到齐了，手机先收起来，开饭！",
+      "Everything’s on the table. Phones away, let’s eat!"
+    ],
+    "aliases": [],
+    "search_en": "food"
+  },
+  {
+    "slug": "coffee-break",
+    "group": "selection",
+    "title": [
+      "约同事休息五分钟，怎么用咖啡图？",
+      "Invite a colleague for a short coffee break"
+    ],
+    "terms": [
+      "咖啡",
+      "饮料",
+      "休息"
+    ],
+    "kind": "",
+    "advice": [
+      "邀请里带上时间和地点，咖啡的图能让对方一眼看懂是短暂休息。对方赶工时别连着催。",
+      "Add a time and meeting point. A coffee image makes the short break easy to understand without repeated nudges."
+    ],
+    "caption": [
+      "三点楼下买杯咖啡？只休息五分钟。",
+      "Coffee downstairs at three? Just a five-minute break."
+    ],
+    "aliases": [],
+    "featured": "coffee-otter",
+    "search_en": "coffee"
+  },
+  {
+    "slug": "quiet-mood",
+    "group": "selection",
+    "title": [
+      "发呆、无奈和无语，在聊天里有什么区别？",
+      "Choose between a blank stare and a resigned reaction"
+    ],
+    "terms": [
+      "发呆",
+      "无奈",
+      "无语"
+    ],
+    "kind": "",
+    "advice": [
+      "发呆像还在消化信息，无奈表示接受局面，无语通常更强烈。回复陌生人时，把原因写出来。",
+      "A blank stare suggests you are processing. Resignation suggests acceptance. Speechlessness is stronger. Explain the reason when the recipient does not know you well."
+    ],
+    "caption": [
+      "看到排队人数我愣住了，我先去问问要等多久。",
+      "That queue stopped me in my tracks. I’ll ask how long it is."
+    ],
+    "aliases": [
+      "怎么用无奈表情包斗图",
+      "无奈表情包有哪些",
+      "聊天时什么时候发无奈表情包"
+    ],
+    "featured": "blank-frog",
+    "search_en": "blank"
+  },
+  {
+    "slug": "tearful",
+    "group": "selection",
+    "title": [
+      "流泪的图，是感动、难过还是笑哭？",
+      "Tell moved, sad and laughing tears apart"
+    ],
+    "terms": [
+      "哭",
+      "委屈",
+      "泪",
+      "流泪"
+    ],
+    "kind": "",
+    "advice": [
+      "看嘴角和姿态，单靠眼泪容易猜错。收到好消息时，可在图前写「替你高兴」。",
+      "Read the mouth and posture as well as the tears. With good news, write “I’m so happy for you” before a tearful reaction."
+    ],
+    "caption": [
+      "看到你终于站上那个舞台，真的替你高兴。",
+      "Seeing you finally on that stage made me so happy for you."
+    ],
+    "aliases": [
+      "流泪表情包有哪些",
+      "聊天时什么时候发流泪表情包"
+    ],
+    "search_en": "cry"
+  },
+  {
+    "slug": "big-grin",
+    "group": "selection",
+    "title": [
+      "得意的笑脸什么时候适合用？",
+      "Use a proud grin after a small win"
+    ],
+    "terms": [
+      "自信",
+      "得意",
+      "墨镜"
+    ],
+    "kind": "",
+    "advice": [
+      "讲自己的小胜利时，夸张笑脸很容易被理解。若事情是大家共同完成的，把感谢写在前面。",
+      "An exaggerated grin works for your own small win. When the win belongs to a team, lead by acknowledging the others."
+    ],
+    "caption": [
+      "终于修好那把晃了半年的椅子，我今天有点得意。",
+      "Fixed the chair that’s been wobbling for six months. Feeling rather pleased."
+    ],
+    "aliases": [
+      "得意表情包有哪些",
+      "聊天时什么时候发得意表情包"
+    ],
+    "search_en": "confident"
+  },
+  {
+    "slug": "wave-goodbye",
+    "group": "selection",
+    "title": [
+      "结束聊天，怎样用挥手图自然收尾？",
+      "Close a conversation with a wave"
+    ],
+    "terms": [
+      "挥手",
+      "再见",
+      "拜拜",
+      "下班"
+    ],
+    "kind": "",
+    "advice": [
+      "写清下次联系的时间，或者祝对方接下来的事顺利。挥手适合在最后一句之后。",
+      "Give the next time you will be in touch or wish them well for what comes next. Put the wave at the end."
+    ],
+    "caption": [
+      "我先去赶车了，明天在老地方见！",
+      "I’m off to catch the train. See you at our usual spot tomorrow!"
+    ],
+    "aliases": [
+      "怎么用拜拜表情包跟朋友告别",
+      "拜拜表情包有哪些"
+    ],
+    "featured": "clockout-cat",
+    "search_en": "wave"
+  },
+  {
+    "slug": "heart-hands",
+    "group": "selection",
+    "title": [
+      "比心和拥抱，怎样选合适的亲密程度？",
+      "Choose between a heart and a hug"
+    ],
+    "terms": [
+      "比心",
+      "好朋友",
+      "爱心"
+    ],
+    "kind": "",
+    "advice": [
+      "感谢帮忙时小小的比心已经够用，久别重逢更适合拥抱。选彼此平常用过的表达方式。",
+      "A small heart can thank someone for help. A hug can suit a reunion. Choose an expression already familiar to both of you."
+    ],
+    "caption": [
+      "谢谢你留了最后一块蛋糕给我，比心。",
+      "Thank you for saving the last slice of cake for me. Sending a heart."
+    ],
+    "aliases": [],
+    "search_en": "heart"
+  },
+  {
+    "slug": "night-scenes",
+    "group": "selection",
+    "title": [
+      "睡前发一张夜景，怎样配得安静？",
+      "Caption a night scene for a quiet sign-off"
+    ],
+    "terms": [
+      "月",
+      "夜景",
+      "晚安"
+    ],
+    "kind": "",
+    "advice": [
+      "如果想让聊天暂时结束，选月亮或闭眼的图，说好明天再聊。能用静态图表达时无需反复闪动。",
+      "For a gentle sign-off, choose a moon or closed eyes and say you will catch up tomorrow. A still image keeps the moment quiet."
+    ],
+    "caption": [
+      "今晚就把故事留在这里，明早继续。",
+      "Let’s leave the story here for tonight and pick it up tomorrow."
+    ],
+    "aliases": [],
+    "search_en": "moon"
+  },
+  {
+    "slug": "surprised-stills",
+    "group": "selection",
+    "title": [
+      "文字很短时，如何用静态图表达吃惊？",
+      "Pair a short message with a surprised still"
+    ],
+    "terms": [
+      "震惊",
+      "惊讶",
+      "离谱"
+    ],
+    "kind": "emoji",
+    "advice": [
+      "睁眼的幅度、小手动作和嘴型会改变感觉。遇到不确定真假的消息，先问一句消息来源。",
+      "Wide eyes, hands and mouth shape change the emotion. When the claim itself is uncertain, ask where it came from before reacting."
+    ],
+    "caption": [
+      "等等，路口那棵树真的开花了？",
+      "Wait, the tree on our corner is actually blooming?"
+    ],
+    "aliases": [],
+    "search_en": "shock"
+  },
+  {
+    "slug": "eavesdropping",
+    "group": "selection",
+    "title": [
+      "在群里围观，怎样表明自己只是来听？",
+      "Signal that you are listening in a group"
+    ],
+    "terms": [
+      "围观",
+      "吃瓜",
+      "探头"
+    ],
+    "kind": "",
+    "advice": [
+      "分享者在讲轻松趣事时可以发探头或观察的神情。涉及隐私或坏消息，先留安静的空间。",
+      "A curious peek fits a lighthearted story. Leave room for privacy when the topic is personal or difficult."
+    ],
+    "caption": [
+      "前情我补完了，坐等你讲结局。",
+      "I’m caught up on the backstory and ready for the ending."
+    ],
+    "aliases": [],
+    "featured": "snack-otter",
+    "search_en": "watch"
+  },
+  {
+    "slug": "gifts",
+    "group": "selection",
+    "title": [
+      "用花或爱心道谢，怎么保留具体原因？",
+      "Thank someone with flowers or a heart"
+    ],
+    "terms": [
+      "花",
+      "鲜花",
+      "谢谢"
+    ],
+    "kind": "",
+    "advice": [
+      "先点出对方做的那一点，再加花或心。配图已经很热情时，文字越具体越自然。",
+      "Name exactly what the person did before sending flowers or a heart. Specific words balance an expressive picture."
+    ],
+    "caption": [
+      "谢谢你帮我把纸箱搬到楼上，这束花送你。",
+      "Thanks for carrying those boxes upstairs. These flowers are for you."
+    ],
+    "aliases": [],
+    "search_en": "flower"
+  },
+  {
+    "slug": "sleepy",
+    "group": "selection",
+    "title": [
+      "打哈欠和躺平的图怎么区别使用？",
+      "Choose between tired and calling it a day"
+    ],
+    "terms": [
+      "困",
+      "疲倦",
+      "躺平"
+    ],
+    "kind": "",
+    "advice": [
+      "哈欠表达精力不足，躺倒更像结束今天的工作。还答应了别人一件事时，顺手说明你何时再看。",
+      "A yawn signals low energy. A reclining pose can signal that you are done for the day. If someone is waiting, say when you will follow up."
+    ],
+    "caption": [
+      "剩下那两页我明早九点再看，现在眼皮已经打架了。",
+      "I’ll check the last two pages at nine tomorrow. My eyes are closing."
+    ],
+    "aliases": [],
+    "featured": "sleepy-panda",
+    "search_en": "sleepy"
+  },
+  {
+    "slug": "flowers-art",
+    "group": "selection",
+    "title": [
+      "怎样用花卉题材的画给散文配图？",
+      "Choose floral art for a personal essay"
+    ],
+    "terms": [
+      "花",
+      "花卉",
+      "鲜花"
+    ],
+    "kind": "artwork",
+    "advice": [
+      "先核对画里的花是否和段落相符。描写独处时可以挑单独一枝，讲团聚时可以选一整束。",
+      "Check that the flowers suit the passage. A single stem can evoke solitude, while a gathering might suit a full bouquet."
+    ],
+    "caption": [
+      "推开窗，花瓶里那枝雏菊还朝着光。",
+      "I opened the window. The daisy in the vase was still leaning toward the light."
+    ],
+    "aliases": [],
+    "search_en": "flower"
+  },
+  {
+    "slug": "resigned-gif",
+    "group": "scene",
+    "title": [
+      "有什么动图适合表达无奈？",
+      "Which GIF works for a resigned reaction?"
+    ],
+    "terms": [
+      "无奈",
+      "苦笑",
+      "叹气",
+      "摊手",
+      "无语",
+      "尴尬"
+    ],
+    "kind": "gif",
+    "advice": [
+      "计划赶不上变化，可以挑一个耸肩、挠头或苦笑的循环。回复熟人时配一句自嘲，对方遇到麻烦时则先回应那件事。挑图时把循环看完，留意它最后停在哪个表情上。",
+      "A shrug, a sigh or an awkward smile can convey resignation when a plan falls through. Watch a whole loop before sending it. If the other person is sharing a problem, acknowledge it in words first."
+    ],
+    "caption": [
+      "又赶上末班车停运了……我看看还有哪条线能回去。",
+      "The last train was cancelled again. Let me check another route home."
+    ],
+    "aliases": [
+      "无奈动图表情包",
+      "有没有无奈的动图表情包"
+    ],
+    "featured": "fluent-1f605",
+    "search_en": "awkward",
+    "browse": "/search?kind=gif&q=无奈"
+  }
+]

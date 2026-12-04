@@ -1,0 +1,24 @@
+# Source-only repository. Local media, catalogs, databases and credentials
+# stay out of Git, including when adding the whole working directory.
+*
+!/.gitignore
+!/*.py
+!/requirements.txt
+
+!/public/
+!/public/*.js
+!/public/*.css
+!/public/index.html
+!/public/favicon.svg
+!/public/guide-library.json
+!/public/guide-archive.json
+
+!/tests/
+!/tests/test_*.py
+
+!/data/
+!/data/demo-sync/
+!/data/demo-sync/*.py
+!/data/demo-sync/*.cjs
+!/data/demo-sync/qa/
+!/data/demo-sync/qa/audit_category_files.py
