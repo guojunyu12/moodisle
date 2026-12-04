@@ -1,8 +1,10 @@
 import { galleryTile, gifPosterPath } from "./gif-preview.js";
 import { readShowcase, showExamplePairs } from "./demo-showcase.js";
 import { mountMaterialFolders } from "./material-folders.js";
+import { watchGeneration, downloadPreview } from "./generation-progress.js";
 import { appPath, siteUrl } from "./site-url.js";
 const drafts = new Map();
+const pendingGenerations = new Map();
 const articleDraftKey = "moodisle-article:" + siteUrl("/");
 function articleDraft(uid) {
   let draft = drafts.get("match");
@@ -31,6 +33,7 @@ function matchableLines(article) {
 let matchResetTimer;
 export function clearPrivateDrafts() {
   drafts.clear();
+  pendingGenerations.clear();
   forgetArticleDraft();
 }
 const escape = (value = "") =>
@@ -131,9 +134,13 @@ export async function renderWorkbench({
   const all = (selector) => Array.from(w.querySelectorAll(selector));
   const post = (path, body = {}) => api(path, { method: "POST", body });
   let retry = null;
-  async function submitWork(path, body) {
+  async function submitWork(path, body, onRequest) {
     const data = JSON.stringify(body);
-    if (!retry || retry.data !== data || retry.path !== path)
+    const generating = path === "/api/v1/generate";
+    const pending = generating ? pendingGenerations.get(data) : null;
+    const shared = pending && pending.uid === user.id ? pending : null;
+    if (shared) retry = { data, path, key: shared.key };
+    else if (!retry || retry.data !== data || retry.path !== path)
       retry = {
         data,
         path,
@@ -141,13 +148,20 @@ export async function renderWorkbench({
           ? crypto.randomUUID()
           : Date.now() + "-" + Math.random().toString(36).slice(2),
       };
-    const result = await api(path, {
+    onRequest?.(retry.key);
+    const response = shared?.response ?? api(path, {
       method: "POST",
       body,
       headers: { "Idempotency-Key": retry.key },
     });
-    retry = null;
-    return result;
+    if (generating && !shared) pendingGenerations.set(data, { uid: user.id, key: retry.key, response });
+    try {
+      const result = await response;
+      retry = null;
+      return result;
+    } finally {
+      if (generating && pendingGenerations.get(data)?.response === response) pendingGenerations.delete(data);
+    }
   }
   const label = (item) =>
     lang === "en" ? item.title_en || item.title : item.title;
@@ -971,11 +985,15 @@ export async function renderWorkbench({
         info +
         '<div class="wb-action-row"><button class="wb-primary" type="submit" data-submit></button>' +
         accountLine() +
-        '</div><div class="studio-credit-warning" data-credit-warning hidden></div></form>' +
+        '</div><div class="studio-generation-progress" hidden><div class="studio-progress-heading"><span data-progress-label></span><span class="studio-progress-percent" aria-hidden="true">0%</span></div>' +
+        '<div class="studio-progress-track" role="progressbar" aria-label="' + t("制作器成品进度", "Image creation progress") +
+        '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="studio-progress-fill"></span></div></div>' +
+        '<div class="studio-credit-warning" data-credit-warning hidden></div></form>' +
         '<section class="wb-preview wb-panel"><div class="wb-panel-head"><h2>' +
         t("预览", "Preview") +
         '</h2><span data-preview-type></span></div><div class="studio-result-frame"><div class="wb-stage" data-preview></div>' +
-        '<div class="studio-result-notice" hidden><p data-result-message role="status"></p><button type="button" class="wb-secondary" data-retry-preview hidden>' +
+        '<div class="studio-result-notice" hidden><span data-result-message role="status"></span><span class="studio-progress-percent" data-preview-percent aria-hidden="true" hidden></span>' +
+        '<span class="studio-progress-track studio-progress-mirror" aria-hidden="true" hidden><span class="studio-progress-fill"></span></span><button type="button" class="wb-secondary" data-retry-preview hidden>' +
         t("重新加载成品", "Reload preview") +
         '</button></div></div><div data-result-actions></div></section></div>';
       const form = $("form"),
@@ -1051,10 +1069,46 @@ export async function renderWorkbench({
       const actions = $("[data-result-actions]");
       const resultNotice = $(".studio-result-notice");
       const reloadPreview = $("[data-retry-preview]");
+      const progress = $(".studio-generation-progress");
+      const track = progress.querySelector('[role="progressbar"]');
+      const resultMessage = $("[data-result-message]");
+      const mirrorPercent = $("[data-preview-percent]");
+      const mirrorTrack = $(".studio-progress-mirror");
+      const savedMessage = t("成品已保存", "Image saved");
+      const loadingMessage = t("正在加载成品…", "Loading your image…");
+      const generationStages = {
+        preparing: [25, t("正在准备素材…", "Preparing your materials…")],
+        rendering: [40, t("正在生成画面…", "Generating your image…")],
+        saving: [60, t("正在保存成品…", "Saving your image…")],
+        ready: [75, savedMessage],
+      };
+      let percentage = 0;
       let previewVersion = 0;
+      function restartProgress(value, message) {
+        percentage = value;
+        w.classList.add("studio-progress-reset");
+        setProgress(value, message);
+        // Start the next fill at its own baseline, even after a completed image.
+        track.getBoundingClientRect();
+        w.classList.remove("studio-progress-reset");
+      }
+      function setProgress(value, message) {
+        if (value < percentage) return;
+        percentage = value;
+        const percent = value + "%";
+        progress.hidden = false;
+        w.style.setProperty("--studio-progress", String(value / 100));
+        track.setAttribute("aria-valuenow", String(value));
+        track.setAttribute("aria-valuetext", message + " " + percent);
+        progress.querySelector("[data-progress-label]").textContent = t("制作进度 · ", "Creation progress · ") + message;
+        progress.querySelector(".studio-progress-percent").textContent = percent;
+        mirrorPercent.textContent = percent;
+        if (!resultNotice.hidden && resultMessage.textContent !== message) resultMessage.textContent = message;
+      }
       function previewStatus(message = "", retryImage = null, retrying = false) {
         resultNotice.hidden = !message;
-        $("[data-result-message]").textContent = message;
+        resultMessage.textContent = message;
+        mirrorPercent.hidden = mirrorTrack.hidden = !message || Boolean(retryImage);
         reloadPreview.hidden = !retryImage && !retrying;
         reloadPreview.setAttribute("aria-disabled", String(retrying));
         reloadPreview.onclick = retryImage;
@@ -1064,12 +1118,13 @@ export async function renderWorkbench({
       function refreshPreview(decodedImage) {
         ++previewVersion;
         previewStatus();
+        if (!decodedImage) progress.hidden = true;
         const item = built || findItem(selected);
         const img = built?.src || uploaded || examples.get(selected)?.reference.src || item?.src;
         stage.dataset.style =
           mode === "local" && !built ? style.value : "";
         $("[data-preview-type]").textContent = built
-          ? t("已生成", "Generated")
+          ? t("已生成 · 100%", "Generated · 100%")
           : t("构图参考", "Reference layout");
         if (decodedImage) {
           const proof = document.createElement("div");
@@ -1127,23 +1182,46 @@ export async function renderWorkbench({
       }
       async function showGeneratedImage(item, retrying = false) {
         const version = ++previewVersion;
-        previewStatus(t("正在加载成品…", "Loading your image…"), null, retrying);
+        const current = () => active() && version === previewVersion;
+        previewStatus(loadingMessage, null, retrying);
+        if (retrying) restartProgress(75, loadingMessage);
+        else setProgress(75, loadingMessage);
         const image = new Image();
         image.alt = label(item);
-        image.src = siteUrl(item.src);
+        let blobUrl;
         try {
+          const blob = await downloadPreview(siteUrl(item.src), fraction => {
+            if (current()) setProgress(75 + Math.floor(20 * fraction), loadingMessage);
+          });
+          if (!current()) return;
+          setProgress(95, t("正在显示成品…", "Preparing the preview…"));
+          image.src = blobUrl = URL.createObjectURL(blob);
           await image.decode();
         } catch {
-          if (active() && version === previewVersion) {
-            previewStatus(t("作品已保存，暂时无法加载预览。", "Your image was saved, but the preview could not load."),
-              () => showGeneratedImage(item, true));
+          if (blobUrl) URL.revokeObjectURL(blobUrl);
+          if (current()) {
+            const message = t("作品已保存，暂时无法加载预览。", "Your image was saved, but the preview could not load.");
+            setProgress(percentage, message);
+            previewStatus(message, () => showGeneratedImage(item, true));
           }
           return;
         }
-        if (!active() || version !== previewVersion) return;
+        if (!current()) {
+          URL.revokeObjectURL(blobUrl);
+          return;
+        }
         const focusDownload = retrying && document.activeElement === reloadPreview;
         built = item;
         refreshPreview(image);
+        setProgress(100, t("成品已就绪", "Image ready"));
+        // Keep the full image available for the browser's native image actions.
+        const release = new MutationObserver(() => {
+          if (image.isConnected) return;
+          URL.revokeObjectURL(blobUrl);
+          release.disconnect();
+        });
+        release.observe(stage, { childList: true });
+        release.observe(root.parentElement, { childList: true });
         if (focusDownload) actions.querySelector("a[download]").focus({preventScroll: true});
       }
       async function editCaption(button, result) {
@@ -1377,7 +1455,10 @@ export async function renderWorkbench({
         const b = $("[data-submit]");
         busy = true;
         ++previewVersion;
-        previewStatus(t("正在生成…", "Generating…"));
+        const starting = t("正在准备请求…", "Preparing your request…");
+        previewStatus(starting);
+        restartProgress(0, starting);
+        let stopWatching;
         pending(b, true);
         feedback();
         form
@@ -1394,7 +1475,13 @@ export async function renderWorkbench({
               : selected && !(mode === "ai" && ideaById.has(selected))
                 ? { reference_id: selected }
                 : {}),
+          }, requestId => {
+            setProgress(20, t("正在生成…", "Generating…"));
+            stopWatching = watchGeneration(api, requestId, active, stage => {
+              if (generationStages[stage]) setProgress(...generationStages[stage]);
+            });
           });
+          stopWatching?.();
           if (!active()) return;
           creditBalance = Number(r.credits);
           creditControls();
@@ -1404,9 +1491,11 @@ export async function renderWorkbench({
           if (active()) {
             feedback(e);
             refreshPreview();
+            setProgress(percentage, t("本次生成未完成", "Generation did not complete"));
           }
           return;
         } finally {
+          stopWatching?.();
           if (active()) {
             busy = false;
             form

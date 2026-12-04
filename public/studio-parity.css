@@ -1104,8 +1104,49 @@
   padding: 18px 20px;
 }
 .wb-generate .wb-action-row[hidden],
-.studio-credit-warning[hidden] {
+.wb-generate .studio-generation-progress[hidden],
+.wb-generate .studio-credit-warning[hidden] {
   display: none;
+}
+.wb-generate .studio-generation-progress {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.wb-generate .studio-progress-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: #282620;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.wb-generate .studio-progress-heading > :last-child {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wb-generate .studio-progress-track {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e8e5db;
+}
+.wb-generate .studio-progress-fill {
+  display: block;
+  height: 100%;
+  background: #846100;
+  transform: scaleX(var(--studio-progress, 0));
+  transform-origin: left center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wb-generate:not(.studio-progress-reset) .studio-progress-fill { transition: transform 160ms ease-out; }
+}
+@media (forced-colors: active) {
+  .wb-generate .studio-progress-track { outline: 1px solid CanvasText; }
+  .wb-generate .studio-progress-fill { forced-color-adjust: none; background: Highlight; }
 }
 .wb-generate .studio-credit-warning {
   display: flex;
@@ -1157,7 +1198,27 @@
   text-align: center;
   padding: 16px;
 }
-.wb-generate .studio-result-notice p { margin: 0; }
+.wb-generate .studio-result-notice:not([hidden]):has(> .studio-progress-mirror:not([hidden])) {
+  display: grid;
+  grid-template-columns: minmax(0, 10.5rem) auto;
+  align-content: center;
+  align-items: baseline;
+  gap: 6px 12px;
+  text-align: start;
+}
+.wb-generate .studio-result-notice .studio-progress-percent {
+  justify-self: end;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.wb-generate .studio-result-notice .studio-progress-mirror {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+.wb-generate .studio-result-notice [data-retry-preview] {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
 .wb-generate .studio-result-notice [hidden] { display: none; }
 .wb-generate .studio-result-notice [aria-disabled="true"] { cursor: wait; opacity: .65; }
 .wb-generate .studio-actions-pending { visibility: hidden; }

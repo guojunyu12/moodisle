@@ -92,6 +92,9 @@ def initialize():
             amount INTEGER NOT NULL, created INTEGER NOT NULL);
           CREATE TABLE IF NOT EXISTS jobs(uid INTEGER REFERENCES users(id), request_id TEXT, fingerprint TEXT,
             monthly INTEGER, pack INTEGER, cycle INTEGER, created INTEGER NOT NULL, result TEXT, PRIMARY KEY(uid,request_id));
+          CREATE TABLE IF NOT EXISTS active_generations(uid INTEGER NOT NULL, request_id TEXT NOT NULL,
+            stage TEXT NOT NULL CHECK(stage IN ('preparing','rendering','saving')), PRIMARY KEY(uid,request_id),
+            FOREIGN KEY(uid,request_id) REFERENCES jobs(uid,request_id) ON DELETE CASCADE);
           CREATE TABLE IF NOT EXISTS free_article_matches(uid INTEGER NOT NULL, request_id TEXT NOT NULL, resets_at TEXT NOT NULL,
             PRIMARY KEY(uid,request_id), FOREIGN KEY(uid,request_id) REFERENCES jobs(uid,request_id) ON DELETE CASCADE);
           CREATE INDEX IF NOT EXISTS article_matches_by_day ON free_article_matches(uid,resets_at);
@@ -190,7 +193,19 @@ def article_match_quota(db, uid):
     """, (uid, resets_at, at - JOB_TIMEOUT)).fetchone()[0]
     return {'limit': FREE_ARTICLE_MATCHES, 'remaining': max(0, FREE_ARTICLE_MATCHES - used), 'resets_at': resets_at}
 
-def start_job(db,uid,key,fingerprint,cost,*,ai_article=False):
+def generation_stage(db,uid,key):
+    row=db.execute("""
+        SELECT CASE WHEN json_extract(j.result,'$.item.mode') IN ('ai','local') THEN 'ready'
+                    WHEN j.result IS NULL AND j.created>=? THEN g.stage END
+        FROM jobs AS j LEFT JOIN active_generations AS g USING(uid,request_id)
+        WHERE j.uid=? AND j.request_id=?
+    """,(now()-JOB_TIMEOUT,uid,key)).fetchone()
+    return row[0] if row else None
+
+def set_generation_stage(db,uid,key,stage):
+    db.execute('UPDATE active_generations SET stage=? WHERE uid=? AND request_id=?',(stage,uid,key))
+
+def start_job(db,uid,key,fingerprint,cost,*,ai_article=False,generation=False):
     with write(db):
         member=current_user(db,uid)
         for row in db.execute('SELECT * FROM jobs WHERE uid=? AND result IS NULL AND created<?',(uid,now()-JOB_TIMEOUT)).fetchall():
@@ -208,6 +223,8 @@ def start_job(db,uid,key,fingerprint,cost,*,ai_article=False):
             raise ApiError(429, '今日 3 次免费文章 AI 配图已用完，北京时间 0 点恢复 / Daily limit reached. Try again after midnight Beijing time.')
         monthly,pack,cycle=subtract(db,uid,0 if quota else cost)
         db.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,NULL)',(uid,key,fingerprint,monthly,pack,cycle,now()))
+        if generation:
+            db.execute("INSERT INTO active_generations(uid,request_id,stage) VALUES(?,?,'preparing')",(uid,key))
         if quota:
             db.execute('INSERT INTO free_article_matches(uid,request_id,resets_at) VALUES(?,?,?)',(uid,key,quota['resets_at']))
     return None
@@ -239,4 +256,6 @@ def finish_job(db,uid,key,action,cost,result):
     db.execute('INSERT INTO ledger(uid,action,amount,created) VALUES(?,?,?,?)',(uid,action,cost,now()))
     result['credits']=profile(current_user(db,uid))['credits']
     db.execute('UPDATE jobs SET result=? WHERE uid=? AND request_id=?',(json.dumps(result,ensure_ascii=False),uid,key))
+    if action in ('generate','compose'):
+        db.execute('DELETE FROM active_generations WHERE uid=? AND request_id=?',(uid,key))
     return result

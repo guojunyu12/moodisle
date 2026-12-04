@@ -172,6 +172,7 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
         article={'article':'终于准时下班啦！\n\n谢谢同事，收到！','count':2,'commercial':False}
         status,_,m=self.req('POST','/api/v1/match',article,cookie,{'Idempotency-Key':'test-match'})
         self.assertEqual(status,200,m)
+        self.assertEqual(self.req('GET','/api/web/generation-progress?request_id=test-match',cookie=cookie)[2],{'stage':None})
         self.assertGreater(len(m['placements']),0)
         self.assertIn('![',m['markdown'])
         self.assertEqual(m['credits'],1000-20*len(m['placements']))
@@ -250,7 +251,8 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
             with patch.dict('os.environ',{'MOODISLE_AI_KEY':'test-only','MOODISLE_AI_BASE':f'http://127.0.0.1:{mock.server_port}/v1'}):
                 payload={'caption':'收到','mode':'ai','reference_id':'roger-pigeon'}
                 with patch.object(server.studio,'generate_ai',side_effect=storage.ApiError(502,'upstream error')):
-                    self.assertEqual(self.req('POST','/api/v1/generate',payload,cookie)[0],502)
+                    self.assertEqual(self.req('POST','/api/v1/generate',payload,cookie,{'Idempotency-Key':'model-fail'})[0],502)
+                self.assertEqual(self.req('GET','/api/web/generation-progress?request_id=model-fail',cookie=cookie)[2],{'stage':None})
                 self.assertEqual(self.req('GET','/api/me',cookie=cookie)[2]['user']['credits'],1000)
                 code,_,data=self.req('POST','/api/v1/generate',payload,cookie)
                 self.assertEqual(code,200,data)
@@ -320,6 +322,7 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
         key={'Idempotency-Key':'upload-a'}
         code,_,photo=self.req('POST','/api/library/upload',payload,owner,key)
         self.assertEqual(code,200,photo)
+        self.assertEqual(self.req('GET','/api/web/generation-progress?request_id=upload-a',cookie=owner)[2],{'stage':None})
         item=photo['item']
         self.assertEqual(self.req('POST','/api/library/upload',payload,owner,key)[2]['item']['id'],item['id'])
         self.assertEqual((item['width'],item['height'],item['kind'],item['tags']),(16,12,'gif',['exclusiveasset','personal']))
@@ -378,6 +381,35 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
             with patch.object(storage,'now',return_value=expiry+1):
                 expired=storage.current_user(db,uid)
                 self.assertEqual((expired['plan'],expired['monthly'],expired['pack']),('free',1000,15000))
+
+
+class GenerationProgressTests(WebFlowFixture, unittest.TestCase):
+    def test_generation_progress_tracks_real_work(self):
+        owner,_=self.register('progress@example.test')
+        other,_=self.register('progress-other@example.test')
+        progress='/api/web/generation-progress?request_id=progress-check'
+        payload={'caption':'Ready','mode':'local','reference_id':'roger-pigeon'}
+        key={'Idempotency-Key':'progress-check'}
+        self.assertEqual(self.req('GET',progress)[0],401)
+        self.assertEqual(self.req('GET',progress,cookie=owner)[2],{'stage':None})
+        snapshots=[]
+
+        def observe(operation):
+            def wrapped(*args,**kwargs):
+                snapshots.append(self.req('GET',progress,cookie=owner)[2])
+                return operation(*args,**kwargs)
+            return wrapped
+
+        studio=server.studio
+        with patch.object(studio,'reference',observe(studio.reference)), \
+             patch.object(studio,'compose',observe(studio.compose)), \
+             patch.object(studio.Image.Image,'save',observe(studio.Image.Image.save)):
+            status,_,result=self.req('POST','/api/v1/generate',payload,owner,key)
+        self.assertEqual(status,200,result)
+        self.assertEqual(snapshots,[{'stage':'preparing'},{'stage':'rendering'},{'stage':'saving'}])
+        status,headers,body=self.req('GET',progress,cookie=owner)
+        self.assertEqual((status,headers['Cache-Control'],body),(200,'no-store',{'stage':'ready'}))
+        self.assertEqual(self.req('GET',progress,cookie=other)[2],{'stage':None})
 
 
 class QwenWebTests(WebFlowFixture, unittest.TestCase):

@@ -31,8 +31,8 @@ import demo_queue
 import source_guides
 import source_categories
 from storage import (ApiError, DATA, MEDIA, PUBLIC, article_match_quota, cancel_job, connect, current_user, digest,
-                     finish_job, initialize, iso, limit, new_session, next_month, now,
-                     password_hash, profile, start_job, write)
+                     finish_job, generation_stage, initialize, iso, limit, new_session, next_month, now,
+                     password_hash, profile, set_generation_stage, start_job, write)
 
 def text_arg(data,key,maximum,required=False):
     value=data.get(key,'')
@@ -377,6 +377,8 @@ class Web(BaseHTTPRequestHandler):
             if saved_match[2] and verb == 'POST':
                 return article_history.edit(db, uid, key, self.site_base, self.body())
         if verb in ('GET','HEAD'):
+            if path=='/api/web/generation-progress':
+                return {'stage':generation_stage(db,self.require_user(),self.query.get('request_id',''))}
             if path=='/api/material-requests/ranking':
                 return community.ranked_requests(db,self.require_user(),integer(self.query.get('offset',0),0,1000000),
                                                  integer(self.query.get('limit',25),1,50))
@@ -687,7 +689,6 @@ class Web(BaseHTTPRequestHandler):
         key=self.idempotency_key()
         fingerprint=digest(path+json.dumps(data,sort_keys=True,separators=(',',':')))
         output=None
-        ref=None
         reference_item=None
         if path.endswith('generate'):
             caption=text_arg(data,'caption',30)
@@ -698,14 +699,6 @@ class Web(BaseHTTPRequestHandler):
             if mode=='ai' and not studio.image_api_key(): raise ApiError(503,'尚未连接生图模型 / Image model not configured.')
             style=text_arg(data,'style',100) or ('automatic' if mode=='ai' else 'sticker')
             ref_id=text_arg(data,'reference_id',128)
-            owned=private_item(db,uid,ref_id) if ref_id.startswith('work-') else None
-            ref=studio.reference(data,owned)
-            if not data.get('image'):
-                reference_item=owned or (studio.public_item(ref_id) if ref_id else None)
-                if mode=='local' and not ref_id:
-                    reference_item=max(studio.catalog(),key=lambda x:studio.relevance(description+' '+caption,x),default=None)
-                    if reference_item:
-                        ref=studio.reference({'reference_id':reference_item['id']})
             cost=500 if mode=='ai' else 0
             action='generate' if mode=='ai' else 'compose'
         else:
@@ -724,7 +717,7 @@ class Web(BaseHTTPRequestHandler):
             placements=studio.make_placements(article,count,commercial,False,candidates) if mode=='local' else None
             cost=20*(len(placements) if placements is not None else min(count,eligible,len(article.splitlines())))
             action='match'
-        previous=start_job(db,uid,key,fingerprint,cost,ai_article=(action=='match' and mode=='ai'))
+        previous=start_job(db,uid,key,fingerprint,cost,ai_article=(action=='match' and mode=='ai'),generation=action!='match')
         if previous is not None:
             if action=='match' and ('revision' not in previous or folder_id):
                 return article_history.load(db,uid,key,self.site_base)
@@ -745,7 +738,17 @@ class Web(BaseHTTPRequestHandler):
                         article_history.update_controls(result,current)
                     return finish_job(db,uid,key,action,len(placements)*20,result)
             check_capacity(db,uid)
+            owned=private_item(db,uid,ref_id) if ref_id.startswith('work-') else None
+            ref=studio.reference(data,owned)
+            if not data.get('image'):
+                reference_item=owned or (studio.public_item(ref_id) if ref_id else None)
+                if mode=='local' and not ref_id:
+                    reference_item=max(studio.catalog(),key=lambda x:studio.relevance(description+' '+caption,x),default=None)
+                    if reference_item:
+                        ref=studio.reference({'reference_id':reference_item['id']})
+            set_generation_stage(db,uid,key,'rendering')
             image=studio.generate_ai(ref,caption,description,style) if mode=='ai' else studio.compose(ref,caption,description,style)
+            set_generation_stage(db,uid,key,'saving')
             item_id='work-'+secrets.token_hex(12)
             output=MEDIA/(item_id+'.png')
             from PIL.PngImagePlugin import PngInfo
