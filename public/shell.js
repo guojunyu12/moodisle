@@ -1,3 +1,4 @@
+import { galleryTile, gifPosterPath } from "./gif-preview.js";
 import { siteUrl } from "./site-url.js";
 function topTags(items, lang, limit) {
   const hits = new Map();
@@ -114,6 +115,13 @@ export function initQuickSearch(d, { t, e, api, navigate, lang, items, href, loa
     <p class="quick-sub">${t("热门标签", "Popular tags")}</p><div class="chips">${topTags(items,lang,12).map(tag =>
       `<a data-nav class="chip" href="${e(href("/tag/" + encodeURIComponent(tag)))}">${e(tag)}</a>`).join("")}</div>
     <p class="quick-keys"><kbd>Enter</kbd> ${t("查看全部结果", "See all results")} <kbd>Esc</kbd> ${t("关闭", "Close")}</p>`;
+  function resultCard(item) {
+    const detail = href("/meme/" + encodeURIComponent(item.id));
+    const title = lang === "en" ? item.title_en || item.title : item.title;
+    if (gifPosterPath(item))
+      return `<div>${galleryTile(item, detail, title, e, t)}<a data-nav href="${e(detail)}"><span>${e(title)}</span></a></div>`;
+    return `<a data-nav href="${e(detail)}"><img src="${e(siteUrl(item.src))}" alt=""><span>${e(title)}</span></a>`;
+  }
   async function refresh() {
     const token = ++version,
       p = params();
@@ -131,7 +139,7 @@ export function initQuickSearch(d, { t, e, api, navigate, lang, items, href, loa
         const result = await api("/api/v1/search?" + qs);
         if (token !== version || !d.open) return;
         const matches = result.total
-          ? `<div class="quick-grid">${result.items.map((v) => `<a data-nav href="${e(href("/meme/" + encodeURIComponent(v.id)))}"><img src="${e(siteUrl(v.src))}" alt=""><span>${e(lang === "en" ? v.title_en || v.title : v.title)}</span></a>`).join("")}</div>`
+          ? `<div class="quick-grid">${result.items.map(resultCard).join("")}</div>`
           : searchAlternatives(result.suggestions, p, { t, e, href });
         content.innerHTML = `<p class="quick-sub">${result.total} ${t("个匹配", "matches")}</p>${matches}<a class="btn light" data-nav href="${e(href("/search?" + p))}">${t("打开搜索结果", "View results")}</a>`;
       } catch (err) {

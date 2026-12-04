@@ -1,6 +1,7 @@
 import { appPath, siteUrl } from "./site-url.js";
 import { footerMarkup, initQuickSearch } from "./shell.js";
 import { showFavoriteFolderAction, clearFavoriteFolderAction } from "./quick-file.js";
+import { galleryTile, stopGifPreview } from "./gif-preview.js";
 const root = document.querySelector("#main"),
   header = document.querySelector("#header"),
   footer = document.querySelector("#footer");
@@ -298,6 +299,7 @@ const hot = () =>
     })
     .join("")}</div>`;
 function openSearch() {
+  stopGifPreview();
   activeDialog?.remove();
   const d = document.createElement("dialog");
   d.className = "dialog quick-dialog";
@@ -324,7 +326,7 @@ function galleryCard(v) {
   const actions = `<div class="card-tools"><button type="button" data-copy-image="${e(mediaSrc(v.src))}" data-copy-id="${id}" aria-label="${t("复制图片 ", "Copy image ")}${name}">${t("复制", "Copy")}</button>
     <a href="${siteUrl("/api/v1/memes/" + encodeURIComponent(v.id) + "/download")}" download aria-label="${t("下载 ", "Download ")}${name}">${t("下载", "Download")}</a></div>`;
   const favorite = `<button type="button" class="card-heart" ${favoriteAttributes(v)}>${icon("heart")}</button>`;
-  return `<article class="mcard"><a data-nav class="tile" href="${href("/meme/" + encodeURIComponent(v.id))}" aria-label="${name}"><img src="${e(mediaSrc(v.src))}" alt="${name}" loading="lazy">${v.kind === "gif" ? '<span class="typebadge">GIF</span>' : ""}</a><div class="card-foot"><a data-nav class="card-title" href="${href("/meme/" + encodeURIComponent(v.id))}">${name}</a>${favorite}</div><p class="card-sub">${e(cat)}${tagsOf(v)[0] ? " · " + e(tagsOf(v)[0]) : ""}</p>${actions}</article>`;
+  return `<article class="mcard">${galleryTile(v, href("/meme/" + encodeURIComponent(v.id)), titleOf(v), e, t)}<div class="card-foot"><a data-nav class="card-title" href="${href("/meme/" + encodeURIComponent(v.id))}">${name}</a>${favorite}</div><p class="card-sub">${e(cat)}${tagsOf(v)[0] ? " · " + e(tagsOf(v)[0]) : ""}</p>${actions}</article>`;
 }
 function grid(rows) {
   return `<div class="card-grid">${rows.map(galleryCard).join("")}</div>`;
@@ -430,6 +432,7 @@ async function detail(view, id, loaded) {
   return name;
 }
 async function render() {
+  stopGifPreview();
   saveListPosition?.();
   saveListPosition = null;
   clearFavoriteFolderAction();
@@ -570,7 +573,7 @@ function favoriteButtons(id) {
   return Array.from(document.querySelectorAll("[data-fav]")).filter(button => button.dataset.fav === id);
 }
 function toggleFavorite(btn) {
-  if (btn.disabled) return;
+  if (btn.getAttribute("aria-disabled") === "true") return;
   if (!currentUser) return beginFavoriteLogin(btn);
   return changeFavorite({ id: btn.dataset.fav, name: btn.dataset.name, folderable: !btn.hasAttribute("data-private") },
     favorites.has(btn.dataset.fav), btn);
@@ -580,12 +583,13 @@ async function changeFavorite(item, remove, trigger, resumed = false) {
   const key = owner + ":" + id;
   if (!owner || savingFavorites.has(key)) return;
   savingFavorites.add(key);
-  favoriteButtons(id).forEach(button => button.disabled = true);
+  favoriteButtons(id).forEach(button => button.setAttribute("aria-disabled", "true"));
   try {
     const headers = { "X-Moodisle-Favorite-Owner": String(owner) };
     await api(remove ? "/api/favorites/" + encodeURIComponent(id) : "/api/favorites",
       remove ? { method: "DELETE", headers } : { method: "POST", headers, body: { id } });
     if (currentUser?.id !== owner) return;
+    const newlySaved = !remove && !favorites.has(id);
     if (remove) favorites.delete(id);
     else favorites.add(id);
     const label = favoriteLabel(!remove), buttons = favoriteButtons(id);
@@ -595,6 +599,13 @@ async function changeFavorite(item, remove, trigger, resumed = false) {
       button.title = label;
     }
     if (ticket !== renderId) return;
+    const heart = trigger?.isConnected && trigger.hasAttribute("data-fav") ? trigger : buttons[0];
+    if (newlySaved && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      heart?.querySelector("svg")?.animate?.(
+        [{transform: "scale(1)"}, {transform: "scale(1.22)", offset: 0.42}, {transform: "scale(1)"}],
+        {id: "favorite-saved", duration: 220, easing: "ease-out"},
+      );
+    }
     const retry = root.querySelector("[data-favorite-retry]");
     if (retry?.dataset.favoriteRetry === id) retry.remove();
     if (remove) {
@@ -602,7 +613,7 @@ async function changeFavorite(item, remove, trigger, resumed = false) {
       notify(t("已取消收藏", "Removed from favorites"));
     } else if (folderable) {
       showFavoriteFolderAction({ id, name, api, t, notify, userId: owner, getUserId: () => currentUser?.id,
-        trigger: trigger?.isConnected ? trigger : buttons[0] });
+        trigger: heart });
     } else notify(t("已收藏", "Saved to favorites"));
   } catch (err) {
     if (owner !== currentUser?.id || ticket !== renderId) return;
@@ -619,7 +630,7 @@ async function changeFavorite(item, remove, trigger, resumed = false) {
     }
   } finally {
     savingFavorites.delete(key);
-    if (currentUser?.id === owner) favoriteButtons(id).forEach(button => button.disabled = false);
+    if (currentUser?.id === owner) favoriteButtons(id).forEach(button => button.removeAttribute("aria-disabled"));
   }
 }
 async function copyImage(src) {

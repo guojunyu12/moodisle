@@ -310,6 +310,21 @@ def search_relevance(query, item, clauses=None):
 def public_item(id):
     return catalog_ids(catalog_version()).get(id)
 
+@lru_cache(maxsize=96)
+def gif_poster(path, modified_ns):
+    # Decode only the first frame. File revisions invalidate the bounded cache.
+    try:
+        with Image.open(path) as image:
+            if image.format not in ('GIF','WEBP','PNG') or image.width*image.height>12000000:
+                raise ApiError(415,'无法生成动图封面 / Unsupported preview.')
+            frame=image.convert('RGBA')
+            frame.thumbnail((384,384),Image.Resampling.LANCZOS)
+            output=io.BytesIO()
+            frame.save(output,'WEBP',quality=85,method=3)
+            return output.getvalue()
+    except (OSError,ValueError,Image.DecompressionBombError):
+        raise ApiError(415,'无法生成动图封面 / Unsupported preview.')
+
 def read_raster(blob, max_side=4096):
     try:
         with Image.open(io.BytesIO(blob)) as image:

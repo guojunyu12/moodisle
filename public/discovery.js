@@ -1,3 +1,4 @@
+import { galleryTile, gifPosterPath } from "./gif-preview.js";
 import { siteUrl } from "./site-url.js";
 import { searchAlternatives } from "./shell.js";
 import { readShowcase, showExamplePairs } from "./demo-showcase.js";
@@ -112,7 +113,7 @@ function helpers(ctx) {
   const tags = (x) =>
     lang === "en" && x.tags_en?.length ? x.tags_en : x.tags || [];
   const image = (x) =>
-    `<img loading="lazy" src="${e(siteUrl(x.src))}" alt="${e(title(x))}">`;
+    `<img loading="lazy" src="${e(siteUrl(gifPosterPath(x) || x.src))}" alt="${e(title(x))}">`;
   const link = (path, text, cls = "") =>
     `<a data-nav class="${e(cls)}" href="${e(href(path))}">${text}</a>`;
   const chip = (path, label) => link(path, e(label), "chip");
@@ -522,7 +523,7 @@ async function directory(ctx, h) {
           const n = byTag.get(topic.toLowerCase())?.count || 0;
           return h.link(
             "/tag/" + encodeURIComponent(topic),
-            `<img loading="lazy" src="${e(siteUrl(card.src))}" alt="${e(card.title)}"><span><strong>${e(card.title)}</strong>${n ? `<small>${n} ${t("张", "images")}</small>` : ""}</span>`,
+            `<img loading="lazy" src="${e(siteUrl(gifPosterPath(card) || card.src))}" alt="${e(card.title)}"><span><strong>${e(card.title)}</strong>${n ? `<small>${n} ${t("张", "images")}</small>` : ""}</span>`,
             "discover-topic",
           );
         })
@@ -757,7 +758,9 @@ function categorySlotCard(ctx, item) {
   const status = item.slot_state === "thumbnail" ? t("缩略图已缓存，原图待同步", "Thumbnail cached · original pending")
     : item.slot_state === "pixel-preview" ? t("同像素预览，原文件待同步", "Pixel-matched preview · original file pending")
     : item.slot_state === "original" ? t("原图已缓存", "Original cached") : t("原图待同步", "Original pending");
-  return `<article class="mcard" ${attributes}><a data-nav class="tile" href="${detail}" aria-label="${e(item.title)}">${item.src ? `<img loading="lazy" src="${e(siteUrl(item.src))}" alt="${e(item.title)}">` : `<span>${e(status)}</span>`}</a><div class="card-foot"><a data-nav class="card-title" href="${detail}">${e(item.title)}</a></div>${item.src ? `<p class="card-sub">${e(status)}</p>` : ""}</article>`;
+  const tile = item.src ? galleryTile(item, href("/meme/" + encodeURIComponent(item.id)), item.title, e, t)
+    : `<a data-nav class="tile" href="${detail}" aria-label="${e(item.title)}"><span>${e(status)}</span></a>`;
+  return `<article class="mcard" ${attributes}>${tile}<div class="card-foot"><a data-nav class="card-title" href="${detail}">${e(item.title)}</a></div>${item.src ? `<p class="card-sub">${e(status)}</p>` : ""}</article>`;
 }
 async function resultView(ctx, h, type, term) {
   const { view, t, e, items, params, api, grid, galleryCard, formSearch } = ctx;

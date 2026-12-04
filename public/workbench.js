@@ -1,3 +1,4 @@
+import { galleryTile, gifPosterPath } from "./gif-preview.js";
 import { readShowcase, showExamplePairs } from "./demo-showcase.js";
 import { mountMaterialFolders } from "./material-folders.js";
 import { appPath, siteUrl } from "./site-url.js";
@@ -195,19 +196,14 @@ export async function renderWorkbench({
     );
   }
   function mediaCard(item, extra = "") {
-    return (
-      '<article class="wb-media"><button type="button" data-dest="/meme/' +
-      encodeURIComponent(item.id) +
-      '"><img loading="lazy" src="' +
-      src(item.src) +
-      '" alt="' +
-      escape(label(item)) +
-      '"><strong>' +
-      escape(label(item)) +
-      "</strong></button>" +
-      (extra ? '<div class="wb-media-tools">' + extra + '</div>' : '') +
-      "</article>"
-    );
+    const route = "/meme/" + encodeURIComponent(item.id);
+    const name = label(item), title = escape(name);
+    const detail = siteUrl((lang === "zh" ? "/zh" : "") + route);
+    const preview = gifPosterPath(item)
+      ? galleryTile(item, detail, name, escape, t) + `<a data-nav href="${escape(detail)}"><strong>${title}</strong></a>`
+      : `<button type="button" data-dest="${escape(route)}"><img loading="lazy" src="${src(item.src)}" alt="${title}"><strong>${title}</strong></button>`;
+    const tools = extra ? '<div class="wb-media-tools">' + extra + '</div>' : "";
+    return '<article class="wb-media">' + preview + tools + '</article>';
   }
   function pending(btn, on) {
     if (on) {
@@ -978,7 +974,10 @@ export async function renderWorkbench({
         '</div><div class="studio-credit-warning" data-credit-warning hidden></div></form>' +
         '<section class="wb-preview wb-panel"><div class="wb-panel-head"><h2>' +
         t("预览", "Preview") +
-        '</h2><span data-preview-type></span></div><div class="wb-stage" data-preview></div><div data-result-actions></div></section></div>';
+        '</h2><span data-preview-type></span></div><div class="studio-result-frame"><div class="wb-stage" data-preview></div>' +
+        '<div class="studio-result-notice" hidden><p data-result-message role="status"></p><button type="button" class="wb-secondary" data-retry-preview hidden>' +
+        t("重新加载成品", "Reload preview") +
+        '</button></div></div><div data-result-actions></div></section></div>';
       const form = $("form"),
         cap = form.elements.caption,
         desc = form.elements.description,
@@ -1048,15 +1047,36 @@ export async function renderWorkbench({
           mode,
         });
       }
-      function refreshPreview() {
+      const stage = $("[data-preview]");
+      const actions = $("[data-result-actions]");
+      const resultNotice = $(".studio-result-notice");
+      const reloadPreview = $("[data-retry-preview]");
+      let previewVersion = 0;
+      function previewStatus(message = "", retryImage = null, retrying = false) {
+        resultNotice.hidden = !message;
+        $("[data-result-message]").textContent = message;
+        reloadPreview.hidden = !retryImage && !retrying;
+        reloadPreview.setAttribute("aria-disabled", String(retrying));
+        reloadPreview.onclick = retryImage;
+        stage.setAttribute("aria-busy", String(Boolean(message && !retryImage)));
+        actions.classList.toggle("studio-actions-pending", Boolean(message));
+      }
+      function refreshPreview(decodedImage) {
+        ++previewVersion;
+        previewStatus();
         const item = built || findItem(selected);
         const img = built?.src || uploaded || examples.get(selected)?.reference.src || item?.src;
-        $("[data-preview]").dataset.style =
+        stage.dataset.style =
           mode === "local" && !built ? style.value : "";
         $("[data-preview-type]").textContent = built
           ? t("已生成", "Generated")
           : t("构图参考", "Reference layout");
-        $("[data-preview]").innerHTML = img
+        if (decodedImage) {
+          const proof = document.createElement("div");
+          proof.className = "wb-proof studio-result-ready";
+          proof.append(decodedImage);
+          stage.replaceChildren(proof);
+        } else stage.innerHTML = img
           ? '<div class="wb-proof"><img src="' +
             src(img) +
             '" alt="' +
@@ -1078,7 +1098,6 @@ export async function renderWorkbench({
                     "Generate from your scene description, or choose a reference.",
                   ),
             );
-        const actions = $("[data-result-actions]");
         actions.innerHTML = built
           ? '<div class="wb-button-row"><a class="wb-primary" download href="' +
             escape(siteUrl(`/api/v1/memes/${encodeURIComponent(built.id)}/download`)) +
@@ -1105,6 +1124,27 @@ export async function renderWorkbench({
             if (!busy && !insufficient()) form.requestSubmit();
           };
         }
+      }
+      async function showGeneratedImage(item, retrying = false) {
+        const version = ++previewVersion;
+        previewStatus(t("正在加载成品…", "Loading your image…"), null, retrying);
+        const image = new Image();
+        image.alt = label(item);
+        image.src = siteUrl(item.src);
+        try {
+          await image.decode();
+        } catch {
+          if (active() && version === previewVersion) {
+            previewStatus(t("作品已保存，暂时无法加载预览。", "Your image was saved, but the preview could not load."),
+              () => showGeneratedImage(item, true));
+          }
+          return;
+        }
+        if (!active() || version !== previewVersion) return;
+        const focusDownload = retrying && document.activeElement === reloadPreview;
+        built = item;
+        refreshPreview(image);
+        if (focusDownload) actions.querySelector("a[download]").focus({preventScroll: true});
       }
       async function editCaption(button, result) {
         if (button.disabled || busy) return;
@@ -1298,7 +1338,7 @@ export async function renderWorkbench({
                 "The longest edge must be 4096 px or less.",
               ),
             );
-          if (!active()) return;
+          if (!active() || busy) return;
           uploaded = data;
           uploadName = file.name;
           selected = "";
@@ -1336,9 +1376,8 @@ export async function renderWorkbench({
         }
         const b = $("[data-submit]");
         busy = true;
-        const again = $("[data-regenerate]");
-        if (again) again.disabled = true;
-        $("[data-preview]").setAttribute("aria-busy", "true");
+        ++previewVersion;
+        previewStatus(t("正在生成…", "Generating…"));
         pending(b, true);
         feedback();
         form
@@ -1357,15 +1396,16 @@ export async function renderWorkbench({
                 : {}),
           });
           if (!active()) return;
-          built = r.item;
           creditBalance = Number(r.credits);
           creditControls();
-          refreshPreview();
           drafts.delete("generate");
-          await refreshUser();
-          notify(t("作品已存入私人图库", "Saved to your library"));
+          await showGeneratedImage(r.item);
         } catch (e) {
-          feedback(e);
+          if (active()) {
+            feedback(e);
+            refreshPreview();
+          }
+          return;
         } finally {
           if (active()) {
             busy = false;
@@ -1373,10 +1413,14 @@ export async function renderWorkbench({
               .querySelectorAll("input,select,textarea,button")
               .forEach((el) => (el.disabled = el.dataset.mode === "ai" && !ai));
             pending(b, false);
-            $("[data-preview]").setAttribute("aria-busy", "false");
             creditControls();
-            refreshPreview();
+            const again = actions.querySelector("[data-regenerate]");
+            if (again) again.disabled = insufficient();
           }
+        }
+        if (active()) {
+          notify(t("作品已存入私人图库", "Saved to your library"));
+          await refreshUser().catch(error => { if (active()) feedback(error); });
         }
       };
       const availableExamples = formPresets.filter(([id]) => findItem(id));
@@ -1733,20 +1777,28 @@ export async function renderWorkbench({
         replaceArticle(original);
         notify(t("已撤销示例替换。", "Example replacement undone."));
       };
+      function placementPreview(p) {
+        const image = p.image, title = label(image);
+        const mood = p.mood || (lang === "en" ? image.tags_en : image.tags)?.[0] || title;
+        const path = (lang === "zh" ? "/zh" : "") + "/meme/" + encodeURIComponent(image.id);
+        return {
+          link: `<a data-nav href="${escape(siteUrl(path))}" aria-label="${escape(title)}"><img src="${src(image.src)}" alt="${escape(title)}"></a>`,
+          tags: `<strong>${escape(mood)}</strong><span>${image.commercial ? t("可商用", "Commercial use") : t("查看素材许可", "See license")}</span>`,
+          reason: p.reason || (lang === "en" ? image.scene_en : image.scene) || "",
+        };
+      }
       function displayRecord(fresh = false) {
         if (!record) { output.innerHTML = emptyState; return; }
         const lines = (record.article || "").split(/\r\n|[\n\r\v\f\u001c-\u001e\u0085\u2028\u2029]/);
         const cards = record.placements.map(p => {
-          const image = p.image, title = label(image);
-          const mood = p.mood || (lang === "en" ? image.tags_en : image.tags)?.[0] || title;
-          const reason = p.reason || (lang === "en" ? image.scene_en : image.scene);
-          const path = (lang === "zh" ? "/zh" : "") + "/meme/" + encodeURIComponent(image.id);
+          const preview = placementPreview(p);
           const editActions = record.editable ? `<div class="match-actions">
-            ${p.can_replace ? `<button type="button" class="wb-quiet" data-edit="replace" data-line="${p.paragraph}">${t("换一张", "Swap image")}</button>` : ""}
+            <button type="button" class="wb-quiet" data-edit="replace" data-line="${p.paragraph}" ${p.can_replace ? "" : "hidden"}>${t("换一张", "Swap image")}</button>
+            <button type="button" class="wb-quiet" data-edit="preview" data-line="${p.paragraph}" hidden>${t("新图未加载，重试预览", "New image unavailable. Retry preview")}</button>
             <button type="button" class="wb-quiet" data-edit="remove" data-line="${p.paragraph}">${t("移除", "Remove")}</button></div>` : "";
-          return `<article class="match-placement"><a data-nav href="${escape(siteUrl(path))}" aria-label="${escape(title)}"><img src="${src(image.src)}" alt="${escape(title)}"></a>
-            <div><div class="match-tags"><strong>${escape(mood)}</strong><span>${image.commercial ? t("可商用", "Commercial use") : t("查看素材许可", "See license")}</span></div>
-            ${lines[p.paragraph] ? "<blockquote>“" + escape(lines[p.paragraph]) + "”</blockquote>" : ""}${reason ? "<p>" + escape(reason) + "</p>" : ""}${editActions}</div></article>`;
+          return `<article class="match-placement">${preview.link}
+            <div><div class="match-tags">${preview.tags}</div>
+            ${lines[p.paragraph] ? "<blockquote>“" + escape(lines[p.paragraph]) + "”</blockquote>" : ""}<p data-image-reason ${preview.reason ? "" : "hidden"}>${escape(preview.reason)}</p>${editActions}</div></article>`;
         }).join("");
         const emptyMessage = fresh ? (quota
           ? t("没有匹配到适合的图片，本次未使用免费次数。", "No matching images. Your free allowance is unchanged.")
@@ -1763,6 +1815,35 @@ export async function renderWorkbench({
           <textarea class="wb-md-output" readonly rows="10" aria-label="Markdown"></textarea></div>`;
         $(".wb-md-output").value = record.markdown;
         syncRecordVersion();
+      }
+      async function revealReplacement(card, placement) {
+        const preview = placementPreview(placement);
+        const holder = document.createElement("div");
+        holder.innerHTML = preview.link;
+        const image = holder.querySelector("img"), retry = card.querySelector('[data-edit="preview"]');
+        try {
+          await image.decode();
+        } catch {
+          if (card.isConnected) {
+            retry.hidden = false;
+            notify(t("换图已保存，暂时显示上一张预览。", "Swap saved. The previous preview is still shown."));
+          }
+          return;
+        }
+        if (!card.isConnected) return;
+        const link = card.querySelector("a"), reason = card.querySelector("[data-image-reason]");
+        image.classList.add("match-image-swapped");
+        link.href = holder.firstElementChild.href;
+        link.setAttribute("aria-label", image.alt);
+        link.replaceChildren(image);
+        card.querySelector(".match-tags").innerHTML = preview.tags;
+        reason.textContent = preview.reason;
+        reason.hidden = !preview.reason;
+        if (document.activeElement === retry) {
+          card.querySelector(placement.can_replace ? '[data-edit="replace"]' : '[data-edit="remove"]').focus({preventScroll:true});
+        }
+        retry.hidden = true;
+        notify(t("换图已保存", "Image swap saved"));
       }
       function versionNotice() {
         if (!record) return "";
@@ -1796,7 +1877,7 @@ export async function renderWorkbench({
       }
       output.onclick = async event => {
         const button = event.target.closest("button");
-        if (!button || !record) return;
+        if (!button || !record || submitting || editing) return;
         if (button.matches("[data-article-export], [data-wb-copy-md]")) {
           const savedRecord = record;
           verifyExport(async confirmed => {
@@ -1807,7 +1888,7 @@ export async function renderWorkbench({
             }
             try {
               const {openArticleExport} = await import("./article-export.js");
-              if (!active() || !button.isConnected || versionDialog.open) return;
+              if (!active() || !button.isConnected || versionDialog.open || editing || submitting || record !== savedRecord) return;
               const open = () => openArticleExport(savedRecord, lang, button.dataset.articleExport, w);
               // The user can edit the draft while the preview module downloads.
               if (confirmed) open(); else verifyExport(open);
@@ -1815,20 +1896,38 @@ export async function renderWorkbench({
           });
           return;
         }
-        if (!button.dataset.edit || submitting || editing) return;
+        const action = button.dataset.edit;
+        if (!action) return;
         editing = true;
         showAllowance();
-        output.querySelectorAll("[data-edit]").forEach(b => b.disabled = true);
+        output.querySelectorAll("button").forEach(b => b.setAttribute("aria-disabled", "true"));
         output.setAttribute("aria-busy", "true");
         feedback();
         try {
-          const changed = await post(recordPath(record.id) + "/edit", {
-            action: button.dataset.edit, paragraph: Number(button.dataset.line), revision: record.revision,
-          });
-          if (!active()) return;
-          record = changed;
-          displayRecord();
-          notify(t("修改已保存", "Changes saved"));
+          const paragraph = Number(button.dataset.line);
+          if (action !== "preview") {
+            const changed = await post(recordPath(record.id) + "/edit", {action, paragraph, revision: record.revision});
+            if (!active()) return;
+            record = changed;
+          }
+          if (action === "remove") {
+            displayRecord();
+            notify(t("修改已保存", "Changes saved"));
+          } else {
+            $(".wb-md-output").value = record.markdown;
+            output.querySelector("[data-wb-copy-md]").textContent = t("复制 Markdown", "Copy Markdown");
+            syncRecordVersion();
+            const placement = record.placements.find(p => p.paragraph === paragraph);
+            await revealReplacement(button.closest(".match-placement"), placement);
+            if (!active()) return;
+            // A swap can use another paragraph's only available alternative.
+            for (const p of record.placements) {
+              const swap = output.querySelector(`[data-edit="replace"][data-line="${p.paragraph}"]`);
+              if (!p.can_replace && document.activeElement === swap)
+                swap.parentElement.querySelector('[data-edit="remove"]').focus({preventScroll:true});
+              swap.hidden = !p.can_replace;
+            }
+          }
         } catch (error) {
           if (!active()) return;
           if (error.status === 409) {
@@ -1843,7 +1942,7 @@ export async function renderWorkbench({
           editing = false;
           if (active()) {
             output.removeAttribute("aria-busy");
-            output.querySelectorAll("[data-edit]").forEach(b => b.disabled = false);
+            output.querySelectorAll("button[aria-disabled]").forEach(b => b.removeAttribute("aria-disabled"));
             showAllowance();
           }
         }

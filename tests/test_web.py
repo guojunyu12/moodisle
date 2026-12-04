@@ -290,6 +290,24 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
         profile=self.req('GET','/api/me',cookie=cookie)[2]['user']
         self.assertEqual((profile['plan'],profile['credits']),('free',2000))
 
+    def test_public_gif_posters_are_static_and_respect_catalog_visibility(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(server,'PUBLIC',Path(tmp)):
+            assets=Path(tmp)/'assets'
+            assets.mkdir()
+            image=server.studio.Image.new('RGB',(768,128),'red')
+            image.save(assets/'wave.gif',save_all=True,append_images=[server.studio.Image.new('RGB',image.size,'green')],duration=100)
+            status,headers,body=self.req('GET','/gif-poster/assets/wave.gif')
+            self.assertEqual((status,headers['Content-Type']),(200,'image/webp'))
+            with server.studio.Image.open(io.BytesIO(body)) as still:
+                self.assertEqual((still.n_frames,still.size),(1,(384,64)))
+                self.assertGreater(still.convert('RGB').getpixel((0,0))[0],240)
+            self.assertEqual(self.req('GET','/assets/wave.gif')[2],(assets/'wave.gif').read_bytes())
+            demo=assets/'demo-reference'
+            demo.mkdir()
+            (demo/'wave.gif').write_bytes((assets/'wave.gif').read_bytes())
+            with patch.dict('os.environ',MOODISLE_LOCAL_DEMO='0'):
+                self.assertEqual(self.req('GET','/gif-poster/assets/demo-reference/wave.gif')[0],404)
+
     def test_private_upload_lifecycle(self):
         owner,user=self.register('image-owner@example.test')
         second,_=self.register('second-reader@example.test')
@@ -312,6 +330,11 @@ class WebFlowTests(WebFlowFixture, unittest.TestCase):
         self.assertEqual(self.req('GET',search,cookie=second)[2]['total'],0)
         for viewer in [None,second]:
             self.assertEqual(self.req('GET',item['src'],cookie=viewer)[0],404)
+            self.assertEqual(self.req('GET',item['src']+'?poster=1',cookie=viewer)[0],404)
+        status,headers,poster=self.req('GET',item['src']+'?poster=1',cookie=owner)
+        self.assertEqual((status,headers['Content-Type'],headers['Cache-Control']),(200,'image/webp','no-store'))
+        with server.studio.Image.open(io.BytesIO(poster)) as still:
+            self.assertEqual(still.n_frames,1)
         blob=self.req('GET','/api/v1/memes/'+item['id']+'/download',cookie=owner)[2]
         self.assertEqual(server.studio.Image.open(io.BytesIO(blob)).n_frames,2)
         self.assertEqual(self.req('POST','/api/v1/generate',{'mode':'local','reference_id':item['id'],'description':'reaction'},owner)[0],200)

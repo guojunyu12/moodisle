@@ -119,7 +119,7 @@ class Web(BaseHTTPRequestHandler):
         self.send_header('X-Content-Type-Options','nosniff')
         self.send_header('Referrer-Policy','strict-origin-when-cross-origin')
         self.send_header('X-Frame-Options','SAMEORIGIN')
-        self.send_header('Cache-Control','no-store' if not self.route.startswith('/assets/') else 'public, max-age=3600')
+        self.send_header('Cache-Control','public, max-age=3600' if status==200 and self.route.startswith(('/assets/','/gif-poster/assets/')) else 'no-store')
         for k,v in (headers or {}).items(): self.send_header(k,v)
         self.end_headers()
         if self.command!='HEAD': self.wfile.write(body)
@@ -217,6 +217,11 @@ class Web(BaseHTTPRequestHandler):
             ctype+='; charset=utf-8'
         self.send_bytes(path.read_bytes(),ctype,headers=headers)
 
+    def gif_poster(self,path):
+        if not path.is_file() or path.suffix.lower() not in ('.gif','.webp','.png'):
+            raise ApiError(404,'File not found.')
+        self.send_bytes(studio.gif_poster(path,path.stat().st_mtime_ns),'image/webp')
+
     def demo_progress(self):
         import demo_resume
         library=studio.demo_path()
@@ -306,8 +311,15 @@ class Web(BaseHTTPRequestHandler):
             headers={'Vary':'Accept-Encoding'}
             if compressed: headers['Content-Encoding']='gzip'
             return self.send_bytes(body,'application/json; charset=utf-8',headers=headers)
-        if self.route.startswith(('/assets/demo-reference/','/assets/demo-topics/')) and not studio.demo_path():
+        poster=self.route.startswith('/gif-poster/assets/')
+        source=self.route.removeprefix('/gif-poster') if poster else self.route
+        if source.startswith(('/assets/demo-reference/','/assets/demo-topics/')) and not studio.demo_path():
             raise ApiError(404,'Not found.')
+        if poster:
+            file=PUBLIC.resolve()/source.lstrip('/')
+            if any(part.startswith('.') for part in source.split('/')) or file.resolve()!=file:
+                raise ApiError(404,'File not found.')
+            return self.gif_poster(file)
         if self.route=='/robots.txt':
             return self.send_bytes(site_pages.robots(self.site_base),'text/plain; charset=utf-8')
         shard=re.fullmatch(r'/sitemap/(\d{1,5})\.xml',self.route)
@@ -415,6 +427,8 @@ class Web(BaseHTTPRequestHandler):
             if media:
                 item=private_item(db,self.uid,media[1])
                 if not item or item['src']!=path: raise ApiError(404,'File not found.')
+                if self.query.get('poster')=='1':
+                    return self.gif_poster(MEDIA/Path(path).name)
                 return self.file(MEDIA/Path(path).name)
             if path=='/api/library':
                 uid=self.require_user()

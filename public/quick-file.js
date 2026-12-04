@@ -3,8 +3,9 @@ let current;
 
 export function clearFavoriteFolderAction(id) {
   if (!current || (id !== undefined && id !== current.id)) return;
-  const { notice, dialog } = current;
+  const { notice, dialog, positionEvents } = current;
   current = null;
+  positionEvents?.abort();
   if (dialog?.open) dialog.close();
   dialog?.remove();
   notice.remove();
@@ -27,6 +28,48 @@ export function showFavoriteFolderAction({ id, name, api, t, notify, userId, get
     if (trigger?.isConnected) trigger.focus({ preventScroll: true });
   };
   document.body.append(notice);
+  if (trigger?.isConnected) attachNoticeToHeart(state);
+}
+
+function attachNoticeToHeart(state) {
+  const { notice, trigger } = state;
+  const desktop = matchMedia("(min-width: 760px) and (hover: hover) and (pointer: fine)");
+  const events = new AbortController();
+  state.positionEvents = events;
+  function place() {
+    const rect = trigger.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+    const centerY = rect.top + rect.height / 2;
+    const beside = desktop.matches && trigger.isConnected && centerY >= 0 && centerY < height
+      && rect.right > 0 && rect.left < width;
+    notice.classList.toggle("near-heart", beside);
+    if (!beside) return;
+    const margin = 12;
+    const left = Math.max(margin, Math.min(rect.right - notice.offsetWidth, width - notice.offsetWidth - margin));
+    const above = rect.top - notice.offsetHeight - 8;
+    const top = above >= margin ? above : rect.bottom + 8;
+    notice.style.setProperty("--notice-left", left + "px");
+    notice.style.setProperty("--notice-top", top + "px");
+  }
+  place();
+  window.addEventListener("scroll", place, { passive: true, capture: true, signal: events.signal });
+  window.addEventListener("resize", place, { passive: true, signal: events.signal });
+  // The floating notice is outside the card in the DOM. Keep its primary
+  // action next to the heart in the keyboard flow as well.
+  const open = notice.querySelector(".quick-file-open");
+  trigger.addEventListener("keydown", event => {
+    if (event.key === "Tab" && !event.shiftKey) {
+      event.preventDefault();
+      open.focus({ preventScroll: true });
+    }
+  }, { signal: events.signal });
+  open.addEventListener("keydown", event => {
+    if (event.key === "Tab" && event.shiftKey) {
+      event.preventDefault();
+      trigger.focus({ preventScroll: true });
+    }
+  }, { signal: events.signal });
 }
 
 function openFolderPicker(state) {

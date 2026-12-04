@@ -435,6 +435,16 @@
   box-shadow: 0 4px 18px #28262032;
 }
 .quick-file-notice [role="status"] { min-width: 0; max-width: 15rem; margin-right: 4px; }
+.quick-file-notice.near-heart {
+  inset: var(--notice-top) auto auto var(--notice-left);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .quick-file-notice { animation: favorite-notice-in 140ms ease-out; }
+}
+@keyframes favorite-notice-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
 .quick-file-notice [role="status"] strong, .quick-file-notice [role="status"] span { display: block; }
 .quick-file-notice [role="status"] strong { font-size: .875rem; }
 .quick-file-notice [role="status"] span { color: #e5e2d9; font-size: .8125rem; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }

@@ -629,6 +629,47 @@
   padding: 6px;
   object-fit: contain;
 }
+.gif-preview { position: relative; }
+.gif-preview .gif-motion {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.gif-playing .gif-motion { visibility: visible; }
+.gif-playing .tile img:first-child { visibility: hidden; }
+.gif-toggle {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 1;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #332e25;
+  border-radius: 12px;
+  background: #fffdf8;
+  color: #282620;
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.gif-toggle[aria-pressed="true"] { color: white; background: #332e25; border-color: white; }
+.gif-toggle:focus-visible { outline: 3px solid #94541c; outline-offset: 2px; }
+.quick-grid .gif-preview .tile { aspect-ratio: 1.15; }
+.wb .wb-media .gif-preview .tile { aspect-ratio: 1; border: 0; border-radius: 0; }
+.quick-grid .gif-preview-error[hidden] { display: none; }
+.gif-preview-error:not([hidden]) {
+  display: block;
+  position: absolute;
+  inset: 4px 4px auto;
+  padding: 3px 6px;
+  border-radius: 4px;
+  color: #282620;
+  background: #fffdf8;
+  font-size: .8rem;
+  pointer-events: none;
+}
 .disc-surface .typebadge {
   top: 8px;
   left: 8px;
